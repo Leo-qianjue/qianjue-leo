@@ -1,4 +1,4 @@
-# Leo Nova
+# qianjue-leo
 
 独立个人站预览。用浏览器打开 index.html，可离线运行，无构建步骤。文字和结构在 index.html，样式在 style.css，粒子由 space.js 生成，菜单交互在 site.js。浏览器不支持 WebGL 时显示对应的静态画面。
 
