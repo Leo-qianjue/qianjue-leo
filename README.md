@@ -24,6 +24,19 @@
 
 单文件版 Leo.html 同样包含这个介绍页，执行 `node bundle.cjs` 时一并打包。
 
+## 思考随笔 · 文章
+
+首页「思考随笔」前四条是已发表的文章，每篇一个独立页面，放在 `notes/<名字>/index.html`，配图在各自的 `img/` 里，样式在 `notes/note.css`。
+
+- ade：同时开三个 AI 写代码，编辑器就不够用了（公众号，2026-12-10）
+- agent：2026 Personal Agent 全景拆解（公众号，2026-12-09）
+- prompt：提示词越长越专业？GPT-5.5 说不是（人人都是产品经理，2026-04-30）
+- codex：Codex 比 Claude Code 强在哪？（人人都是产品经理，2026-04-29）
+
+正文取自 2026-12-17 的原文页面，去掉了平台加的导读、题图和版权尾注，每篇末尾附原文链接。原文改过后要手动同步。新增文章时，照现有页面复制一份，并在首页列表和 bundle.cjs 的列表里各加一条。
+
+单文件版 Leo.html 同样包含这四篇，执行 `node bundle.cjs` 时一并打包，配图会让文件变大。
+
 ## 素材
 
 - [Instrument Serif Italic](https://github.com/google/fonts/tree/main/ofl/instrumentserif)，采用 SIL OFL 1.1，见 OFL.txt。

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>同时开三个 AI 写代码，编辑器就不够用了：Orca、T3 Code 和这一波 ADE 怎么选 · 耀霖 Leo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../note.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-left">
+    <a class="top-back" href="../../index.html#notes" target="_top">← 耀霖 · LEO</a>
+    <span class="top-dot"></span>
+  </div>
+  <div class="top-right">
+    <span class="hidden-mobile">文章 № 01 / 04</span>
+  </div>
+</header>
+
+<article class="post">
+  <div class="post-meta">
+    <span class="ticker">AI 编程</span>
+    <span>2026.12.10</span>
+    <span>约 19 分钟读完</span>
+  </div>
+  <h1>同时开三个 AI 写代码，编辑器就不够用了：Orca、T3 Code 和这一波 ADE 怎么选</h1>
+  <p class="post-by">耀霖 Leo · 首发于公众号「AI产品经理 Leo」</p>
+
+  <div class="post-body">
+<figure><img src="img/01.jpg" alt="从只有一个光标的编辑器，到同时管好几个 AI 干活"><figcaption>从只有一个光标的编辑器，到同时管好几个 AI 干活</figcaption></figure>
+<p>你让一个 Claude Code 修登录的 bug，再开一个补导出接口，第三个写单元测试。三个都开在同一个项目文件夹里。</p>
+<p>两分钟后，<code>package.json</code> 被改了三遍，公共组件里你分不清哪行是谁写的，<code>git status</code> 一屏全是改动。</p>
+<p>你想看看谁卡住了，可屏幕正中间七成地方还是代码。真正要盯的东西，比如哪个 AI 在等你点确认、哪个已经改完等你看，全挤在边上。</p>
+<p>那就退回终端，一个 AI 开一个标签页。开到第四五个，切来切去就分不清谁在干嘛了。人一走开去倒杯水，有个 AI 卡在一步确认上，后面的活全停着等你。</p>
+<p>专门解决这件事的软件，现在有个统一的名字，叫 ADE（Agentic Development Environment）。翻成大白话，就是专门用来管 AI 干活的开发软件。</p>
+<h3>01　写代码的软件，中心正从编辑框换成任务列表</h3>
+<p>传统的 IDE（集成开发环境，比如 VS Code、IntelliJ）是给人写代码的。中心是代码编辑区，人一行一行地敲，软件负责高亮、跳转和调试。</p>
+<p>前两年火起来的 AI IDE，早期的 Cursor、Windsurf，还是这个布局，只是在右边加了个对话框。大家比的是谁补全得准、谁改文件快。干活的还是你，AI 坐在旁边帮忙。</p>
+<p>ADE 把这个关系倒了过来。打开 Orca，最显眼的不是代码，而是左边一列任务：哪个 AI 在跑，哪个卡住了在等你点确认，哪个已经改完等你看。</p>
+<p>代码编辑区还在，但退到了第二位。平时关着，要亲手改几行时才拉开。</p>
+<figure><img src="img/02.jpg" alt="写代码的重心正从单光标编辑区退到后台，换成多条并行的 AI 任务轨道" loading="lazy"><figcaption>写代码的重心正从单光标编辑区退到后台，换成多条并行的 AI 任务轨道</figcaption></figure>
+<p>ADE 是今年才火的，原因很直接：AI 写得太快，人开始排队等它了。AI 写一段代码只要一两分钟，可它和你的开发服务器、你没提交的改动挤在同一个文件夹里。想让它同时干第二件事，只能等第一件干完。</p>
+<p>那什么时候才值得装？GitKraken 在 10 月的评测里给过一个门槛：一天常开三个以下的 AI，用终端凑合就行；到了四个以上，就该上专门的 ADE 了。</p>
+<h3>02　ADE 的底子，是 Git 2015 年就有的 worktree</h3>
+<p>所有 ADE 解决撞车的办法都一样，用的是 Git 自带的一个功能，叫 worktree。</p>
+<p>普通情况下，一个项目文件夹同一时间只能停在一个分支上，切分支就会把当前的文件换掉。</p>
+<p>worktree 能从同一个项目里再拉出几个文件夹，每个停在自己的分支上，改文件互不影响。它们共用同一份 Git 历史，不用把整个项目复制好几遍。这个功能 2015 年的 Git 2.5 就有了，只是以前很少有人用。</p>
+<figure><img src="img/03.jpg" alt="左边：三个 AI 挤在一个文件夹里互相覆盖；右边：每个 AI 一个 worktree，改完审过再合并" loading="lazy"><figcaption>左边：三个 AI 挤在一个文件夹里互相覆盖；右边：每个 AI 一个 worktree，改完审过再合并</figcaption></figure>
+<p>ADE 干的事，就是把建 worktree、切分支、开 AI、看改动、合并、清理这一串命令变成按钮。</p>
+<p>你在 Orca 里点「新建」，它自动建文件夹、切分支、开好 AI。改完在对比页面里对着某一行写意见，发回给那个 AI 重改。合并之后自动清理。</p>
+<p>这一代最火的开源 ADE 还有个共同点：自己不卖模型。你电脑上已经登录好的 Claude Code、Codex 这些订阅，它直接拿来调度，不从中间赚差价。</p>
+<p>有三件事，ADE 帮不了你。</p>
+<p>第一，worktree 只会带过来 Git 管着的文件。<code>.env</code> 这种被忽略的配置文件不会跟过来，新文件夹里的项目一启动就报错。</p>
+<p>两个开发服务器同时跑，还会抢端口。我目前在 Orca 里还没碰到过，但项目一复杂迟早会遇上。</p>
+<p>第二，改到同一处代码，冲突照样会有，只是从「写的时候互相覆盖」推迟到了「合并的时候报冲突」。Paradev 在官方 FAQ 里就是这么写的。</p>
+<p>第三，worktree 只隔开了文件，没隔开权限。AI 在你电脑上跑，能动的东西和你一样多。真要跑高风险的活，得放进容器或者云端虚拟机。</p>
+<h3>03　Orca 想当包工头，T3 Code 只想当遥控器</h3>
+<p>开源圈里最火的两个 ADE，就是 Orca 和 T3 Code。两个都是 MIT 开源、免费，都用你自己的订阅。差别在于它们想替你管多少事。</p>
+<figure><img src="img/04.jpg" alt="左边是全能工地式的包工头，右边是轻快顺手的远程遥控器" loading="lazy"><figcaption>左边是全能工地式的包工头，右边是轻快顺手的远程遥控器</figcaption></figure>
+<div class="table"><table><thead><tr><th>档案</th><th>Orca</th><th>T3 Code</th></tr></thead><tbody><tr><td>出身</td><td>Stably AI，2026-03-17 建仓</td><td>T3 Tools（Theo 的团队），2026-02-08 建仓</td></tr><tr><td>入口</td><td>Mac、Windows、Linux 桌面端，iOS、Android，可连 SSH 和远程服务器</td><td>Mac、Windows、Linux 桌面端，网页版，iOS、Android</td></tr><tr><td>能接的 AI</td><td>README 点名 34 个，终端能跑的都能接</td><td>Claude Code、Codex、OpenCode、Grok Build、Antigravity 等，加上任何走 ACP 协议的</td></tr><tr><td>价格</td><td>免费，开源 MIT</td><td>免费，开源 MIT</td></tr><tr><td>GitHub</td><td>171,223 星</td><td>95,230 星</td></tr></tbody></table></div>
+<p class="cap"><strong>表格 1</strong>　资料来源：两家官方 README、GitHub 数据，截至 2026-12-10。ACP 是一种让开发软件和各家 AI 对接的公共协议。</p>
+<h4>Orca：什么都想管</h4>
+<p>Orca 的野心写在 README 的标语里：「Bots inside your agent IDE」（在你的 AI 开发软件里养一群机器人）。</p>
+<p>它分三层。最底下是并行 worktree，每个任务一个文件夹，自带终端、编辑器、浏览器和改动对比。</p>
+<p>做前端的会很受用。三个分支同时跑起三个本地服务，在 Orca 里并排开三个内置浏览器看效果，不用在 Chrome 里来回切端口。</p>
+<p>往上一层叫编排：把一个大任务丢给一个总管 AI，它自己拆成小任务，再开几个干活的 AI 去做，最后把结果收回来交给你。</p>
+<p>最上面一层是机器人。可以让它每个工作日早上 9 点跑一次，也可以等 PR 一打开、测试一挂就自动开工。</p>
+<p>PR 叫合并请求。意思是「我改完了，请审一下再合进主线」。</p>
+<p>机器人还能直接在 Slack、Linear、GitHub 里接活。它的设定和记忆就是两个 Markdown 文件，<code>SOUL.md</code> 和 <code>MEMORY.md</code>，打开就能改。</p>
+<figure><img src="img/05.jpg" alt="Orca 桌面端：左边按项目列出的 worktree，中间总管 AI 派活给两个干活的 AI，右下角是手机端" loading="lazy"><figcaption>Orca 桌面端：左边按项目列出的 worktree，中间总管 AI 派活给两个干活的 AI，右下角是手机端</figcaption></figure>
+<p>我自己用下来，Orca 最大的亮点就是 Bot。有问题直接丢给 Bot 去解决，这是 T3 Code 没有的。</p>
+<p>Bot 不只是一个单独的聊天窗口。它能自己用 Agent 开新对话，把任务派出去做。这一点还是蛮惊艳我的。</p>
+<p>最难受的是它整理项目的方式。Orca 每开一段对话，就是开一个新的 worktree，左边列的是一个个工作区。</p>
+<p>我以前跟 Agent 打交道，都是一段一段聊天。换成按 worktree 来管，需要适应一下。</p>
+<p>Orca 真正的毛病是东西塞得太多。编排、机器人、看板、草稿本、内置浏览器、手机模拟器，全挤在一个界面里。</p>
+<p>功能清单勾满了，可同时开十几个 AI 的时候，哪个对话卡住在等你，反而不好一眼找到。它也常被吐槽卡。</p>
+<p>机器人这块还有个要当心的地方：所有机器人共用一套环境变量，每个机器人都能看到全部密钥。接生产环境之前，一定想清楚。</p>
+<p>用 Homebrew 装还有个小坑：必须敲全名 <code>brew install --cask stablyai/orca/orca</code>。只敲 <code>orca</code>，装上的是另一个画图软件。</p>
+<p>Conductor 是最早做这类工具的一家，11 月卖给了 Meta，还一度说要停服（后面细讲）。想从它那儿搬家的，Orca 是最顺的去处，布局和用法几乎一样。</p>
+<p>它的额度显示也做得清楚。每个 Agent 的额度用了多少、什么时候重置，界面上直接看得到。</p>
+<h4>T3 Code：只做遥控器，而且要快</h4>
+<p>T3 Code 的 README 里有一句：「We measure it, and we treat a dropped frame as a bug.」（我们会测性能，掉一帧都算 bug。）</p>
+<p>它的结构很简单。一台电脑上跑一个服务，桌面端、网页、手机都只是窗口，看到的永远是同一批对话。</p>
+<p>在电脑前让 Claude 开始干活，人走开以后，在手机上点一下「允许执行」，它接着跑。不在同一个网络里，也能通过 Tailscale 或官方的 T3 Connect 连回去。</p>
+<figure><img src="img/06.jpg" alt="T3 Code：左边按状态排好的对话列表，右边一键提交和开 PR，手机上直接批准 AI 要执行的命令" loading="lazy"><figcaption>T3 Code：左边按状态排好的对话列表，右边一键提交和开 PR，手机上直接批准 AI 要执行的命令</figcaption></figure>
+<p>T3 Code 最该被抄的是左边那一栏。每段对话标着「在跑」「等你回复」「已收工」，像邮箱一样按状态排好。暂时不想管的，还能推到下周一再弹出来。</p>
+<p>管一群 AI，人最缺的不是功能，是「现在该看哪个」。这一点它比 Orca 想得清楚。</p>
+<p>它最受欢迎的是两个功能。一个是同一段对话中途可以换模型，Claude 干到一半交给 Codex 接着做，不用重开窗口、重新交代背景。</p>
+<p>另一个是一个账号的额度用完了，对话能搬到另一个账号上继续。</p>
+<p>T3 Code 等于把切 Agent 这一步省掉了，每个 Agent 都能在同一个窗口里直接聊，用起来更顺手。它的项目管理也没有 Orca 那么复杂。</p>
+<p>但它没有 Bot，也没有定时任务，就是一个遥控器。</p>
+<p>装好第一件事要改权限。T3 Code 新开的对话默认是「完全权限」，AI 执行命令不会问你。官方文档自己都建议改成需要确认的模式。</p>
+<p>第二件事是关遥测，也就是别让软件把你的使用数据发回开发者的服务器。T3 Code 的遥测从 3 月起默认打开，桌面端设置里没有开关。</p>
+<p>想关，只能自己加环境变量 <code>T3CODE_TELEMETRY_ENABLED=false</code> 再重启。</p>
+<p>6 月有人提议加个关闭按钮，维护者回了一句：「We will not make this easier to opt out of」（我们不会让关闭变得更容易），直接关掉。</p>
+<p>更过分的是，它的统计程序启动时会去读 <code>~/.codex/auth.json</code> 和 <code>~/.claude.json</code>。这两个是 Codex 和 Claude 的登录文件。</p>
+<p>它从里面取出你的账号 ID，做成「不加盐的哈希」传回去，用来数一个人装了几台机器。</p>
+<p>哈希就是按固定算法把一串字变成一串乱码，看不出原文。可不加盐，同一个 ID 每次变出来的乱码都一样。谁手里有你的 ID，算一遍就能对上号。</p>
+<p>这事 11 月 24 日被人扒出来，当天才合并补丁删掉。一个替你管所有 AI 账号的软件，最不该碰的就是别家的登录文件。</p>
+<p>代码开源不等于值得信任，T3 Code 这次是自己把信任花掉的。</p>
+<p>它也还在 0.1.x，连接偶尔会断，升级后功能倒退的事也出过。嫌 Orca 重的，会只留 T3 Code；嫌 T3 Code 功能少的，会搬去 Orca。</p>
+<p>Orca 给我的感觉更硬核，确实是冲着写代码去的。</p>
+<h3>04　剩下的分三拨：独立小厂、被收购的 Conductor、老牌和大厂</h3>
+<p>Orca 和 T3 Code 之外，这条赛道上还有一长串名字。挨个讲没必要，按路数分三拨就够了。</p>
+<figure><img src="img/07.jpg" alt="赛道上其余玩家按路数分成三拨：独立小厂、被收购的 Conductor、老牌工具和大厂" loading="lazy"><figcaption>赛道上其余玩家按路数分成三拨：独立小厂、被收购的 Conductor、老牌工具和大厂</figcaption></figure>
+<h4>第一拨：独立小厂，各找一个切口</h4>
+<p><strong>Paradev</strong> 原来叫 Superset，10 月 26 日改的名，同时宣布拿了 1150 万美元种子轮，USV 领投。</p>
+<p>它主打让 AI 自己也能调度 AI。命令行、开发包和 MCP 接口都开放出来，正在干活的 AI 可以再开新的工作区，把子任务分出去。</p>
+<p>MCP 是一套让 AI 调用外部工具的通用接口，相当于给 AI 配了一个万能插座。</p>
+<p>它有两件事要知道。一是 11 月 4 日把协议从 Elastic License 2.0 改成了 MIT，现在是正经开源。</p>
+<p>二是本地用免费，远程访问、自动化和手机 App 都要上 Pro 版，月付每人每月 20 美元。另外官方 FAQ 写着，暂时没有 Windows 版。</p>
+<p>Orca 和 T3 Code 都把手机端白送了。为了手机遥控每月多掏 20 美元，个人开发者很难下手。</p>
+<p><strong>Emdash</strong> 是 YC 今年冬季批次投的，开源，Apache-2.0。它的切口是工单。</p>
+<p>Linear、Jira、GitHub、GitLab 等 10 个系统里的任务，点一下就交给 AI，在本地或者远程服务器的 worktree 里开跑。所有数据存在本地，不传到 Emdash 的服务器。</p>
+<p>团队的活本来就排在工单里，它最省事。个人开发者连 Jira 都不碰，这个长处就用不上。</p>
+<figure><img src="img/08.jpg" alt="Emdash：同一个项目里几个 AI 分标签并行，工单直接变成 PR" loading="lazy"><figcaption>Emdash：同一个项目里几个 AI 分标签并行，工单直接变成 PR</figcaption></figure>
+<p><strong>Traycer</strong> 小得多，GitHub 1,893 颗星，MIT 协议。它在意的是上下文：几个 AI 共用同一份记忆、需求和计划。</p>
+<p>同一个对话里能换模型，还能让 AI 之间互相讨论方案、互相审代码。个人版免费，带云同步和手机 App；团队版年付每人每月 16 美元。</p>
+<p>它适合最怕 AI 写偏的大项目。改个按钮文案，就用不着这么多讲究。</p>
+<figure><img src="img/09.jpg" alt="Traycer 工作区：左边几个 AI 的会话，右边是它们共用的记忆、需求和计划" loading="lazy"><figcaption>Traycer 工作区：左边几个 AI 的会话，右边是它们共用的记忆、需求和计划</figcaption></figure>
+<h4>第二拨：Conductor，卖给了 Meta，关停又反悔</h4>
+<p>Conductor 是最早把这件事做顺的。Mac 原生应用，2025 年 7 月上线，今年 3 月拿了 2200 万美元 A 轮。</p>
+<p>11 月 4 日，它宣布被 Meta 收购，团队进了 Meta 超级智能实验室。同时宣布云端 11 月 20 日关停，Mac 版只更新到 2027 年初。</p>
+<p>8 天后它反悔了。11 月 12 日，CEO Charlie Holtz 发推说「Regularly scheduled updates will resume next week!」（常规更新下周恢复）。</p>
+<p>13 日的 0.94.2 版撤掉了云端关停的横幅。之后几乎隔天一更，12 月 4 日的 0.104.0 还能免费用 Meta 自家的 Muse Ember 1.1 模型。官网页脚现在写着「Conductor from Meta」。</p>
+<figure><img src="img/10.jpg" alt="Conductor：左边是工作区列表，右边集中看改动、一键合并" loading="lazy"><figcaption>Conductor：左边是工作区列表，右边集中看改动、一键合并</figcaption></figure>
+<p>能用，不等于能放心用。宣布关门的那 8 天里，用户已经开始搬家，替代品冒出来一长串。</p>
+<p>它从独立工具变成了 Meta 推自家模型的入口。以后还接不接别家的 AI、接到什么程度，Meta 说了算。已经在用的可以接着用，新项目我不会往上搬。</p>
+<h4>第三拨：老牌工具和大厂，各守各的地盘</h4>
+<p><strong>Warp</strong> 是终端起家的。GitHub 66,271 颗星，AGPL-3.0 协议。</p>
+<p>它的仓库简介直接写着「an agentic development environment, born out of the terminal」（从终端里长出来的 ADE）。</p>
+<p>它可以用自带的 AI，也能接 Claude Code、Codex、Gemini CLI。整天泡在终端里、不想再多装一个桌面软件的人，从它过渡最顺。</p>
+<figure><img src="img/11.jpg" alt="Warp：终端里左右分屏，AI 一边排查一边给出代码改动" loading="lazy"><figcaption>Warp：终端里左右分屏，AI 一边排查一边给出代码改动</figcaption></figure>
+<p><strong>JetBrains Air</strong> 和 VS Code 是老牌 IDE 的反击。</p>
+<p>JetBrains 官方说，Air 是「用 AI 写软件的一整套系统」。JetBrains 家的 IDE、网页、命令行和手机上都能用。</p>
+<p>它能接 Claude、Codex、Copilot、OpenCode 和走 ACP 协议的 AI，也能对着某一行改动留意见，让 AI 重改。</p>
+<p>微软那边，先在 VS Code 里做了 Agent HQ，10 月长成了单独的 Agents 窗口。Copilot 是默认，Claude 和 Codex 也能接进来，会话都收在一处。</p>
+<p>云端会话跑在 GitHub 的机器上，合上电脑也不停。</p>
+<p>这一派的底牌，是二十年攒下来的代码索引、重构和数据库工具。写 Java、C# 这类大型后端项目的人离不开这些，留在原来的 IDE 里等它升级就行。</p>
+<p>代价也明显：软件重，骨子里还是希望你别离开编辑器。</p>
+<p><strong>Grok Build</strong> 就是 Cursor。SpaceX 8 月买下 Cursor，11 月 30 日改名。改名之后的第一件大事，是把 Agents 窗口从头重写，不再基于 VS Code。</p>
+<p>官方说重写后响应快了 3 倍，专门为同时管几十上百个 AI 设计。它的终端版还能一键导入 Claude Code 的配置，接着跑 Claude Code 和 Codex 的旧对话。抢人的意思很明显。</p>
+<p>这次重写，其实是在还旧账。老窗口塞在 VS Code 里，两头不讨好。</p>
+<p>想要编辑器的老用户，嫌它启动就弹出来、关都关不干净。想要专门管 AI 的人，又嫌它不稳，崩一次，AI 干到一半的活就没了。</p>
+<p>不基于 VS Code 了，是 Cursor 终于承认这两件事装不进一个窗口。代价是你得绑在它的生态里，它不是 Orca 那种谁家的 AI 都接的中立工具。</p>
+<p><strong>Codex 和 Claude 的官方桌面端</strong>开箱就能用，权限和沙箱也做得最细。沙箱就是给 AI 圈一块地，它只能在里面动手。</p>
+<p>很多人还是从官方端跑去用 Orca 和 T3 Code。原因就那几个：一个窗口里只能用一家的模型，Claude 限流了，没法一键切到 Codex 顶上。</p>
+<p>还有，没法几个账号轮着用；合上笔记本，Claude Code 就睡了。</p>
+<p>把开源的几家放在一起看星数，Orca 和 T3 Code 甩开后面一大截：</p>
+<figure><img src="img/12.jpg" alt="截至 2026-12-10 几款开源 ADE 的 GitHub 星数" loading="lazy"><figcaption>截至 2026-12-10 几款开源 ADE 的 GitHub 星数</figcaption></figure>
+<p>再把所有家放进一张表：</p>
+<div class="table"><table><thead><tr><th>工具</th><th>路数</th><th>平台</th><th>开源</th><th>要注意的</th></tr></thead><tbody><tr><td>Orca</td><td>并行 + 编排 + 机器人，全都要</td><td>三大桌面系统 + 手机</td><td>MIT</td><td>功能塞太多、有时卡；机器人共用密钥</td></tr><tr><td>T3 Code</td><td>又快又轻的遥控器</td><td>三大桌面系统 + 网页 + 手机</td><td>MIT</td><td>还是 0.1.x；默认完全权限；遥测默认开</td></tr><tr><td>Paradev</td><td>让 AI 自己调度 AI</td><td>Mac，Linux 实验版</td><td>MIT（11 月起）</td><td>手机和远程要付费；没有 Windows 版</td></tr><tr><td>Emdash</td><td>从工单直接派活</td><td>三大桌面系统</td><td>Apache-2.0</td><td>个人用不上工单，社区小</td></tr><tr><td>Traycer</td><td>几个 AI 共用上下文</td><td>三大桌面系统 + 手机</td><td>MIT</td><td>体量小，小改动嫌麻烦</td></tr><tr><td>Conductor</td><td>进了 Meta，关停又撤回</td><td>Mac</td><td>否</td><td>方向由 Meta 定</td></tr><tr><td>Warp</td><td>终端里管 AI</td><td>三大桌面系统</td><td>AGPL-3.0</td><td>不习惯终端的人上手难</td></tr><tr><td>JetBrains Air / VS Code</td><td>老牌 IDE 里加 AI 指挥台</td><td>桌面为主</td><td>—</td><td>重，还是围着编辑器转</td></tr><tr><td>Grok Build</td><td>大厂一体机</td><td>桌面 + 网页 + 终端</td><td>否</td><td>绑定它的生态</td></tr><tr><td>Codex / Claude 官方端</td><td>开箱即用</td><td>桌面</td><td>否</td><td>只能用自家模型</td></tr></tbody></table></div>
+<p class="cap"><strong>表格 2</strong>　资料来源：各家官方 README、官网和定价页、GitHub、GitKraken，截至 2026-12-10。</p>
+<p>并行跑几个 AI 这件事本身，已经谁都能做了。各家真正拉开差距的，是外面那一圈。</p>
+<p>有的押机器人，有的押手机遥控，有的押工单，有的押共用上下文。老牌 IDE 押的，是自己攒了二十年的代码分析。</p>
+<h3>05　AI 写得快了，人审代码的速度没涨：4 步把 ADE 用顺</h3>
+<p>很多人把 Orca 或 T3 Code 装好，用了一周觉得也就那么回事。原因通常是一次还是只开一个对话，跟 AI 一来一回地磨。这么用，还不如留在原来的编辑器里。</p>
+<p>想用顺，得换个用法。</p>
+<h4>第 1 步：准备两个能互相顶班的 AI</h4>
+<p>ADE 自己不会让 AI 变聪明，它只是让你能同时用更多个。比较稳的搭法是一强一便宜。</p>
+<p>强的那个，啃复杂的设计和难缠的 bug。便宜或者快的那个，专门写单元测试、补文档、查依赖。主力限流了，在 T3 Code 里同一段对话直接换过去，活不用停。</p>
+<h4>第 2 步：按「不碰同一批文件」来分活</h4>
+<p>并行不是乱派活。最容易翻车的，是让三个 AI 同时去改同一个状态管理文件或者数据库迁移脚本。就算各有各的 worktree，合并的时候照样冲突到你想砸键盘。</p>
+<p>要按模块分：A 写后端新接口加单测，B 做前端一个独立弹窗，C 跑一轮依赖升级。改的文件基本不重叠，审完就能顺顺当当合进去。</p>
+<p>不装任何 ADE，手动也能这么跑，就是几条命令：</p>
+<pre><code># 每个任务开一个文件夹、一个分支
+git worktree add ../app-login -b ai/login origin/main
+git worktree add ../app-search -b ai/search origin/main
+
+# 进各自的文件夹开 AI，改完先看改动
+cd ../app-login &amp;&amp; claude
+git diff
+
+# 合并以后把文件夹删掉
+git worktree remove ../app-login</code></pre>
+<p>ADE 做的，就是把这几步变成按钮。</p>
+<h4>第 3 步：按难度分配，别什么活都上全套</h4>
+<p>确定性高的常规需求，在 T3 Code 里开一个对话顺手跑完最快。</p>
+<p>拿不准方案的，比如核心算法要重写，就开两个 worktree，让两家的 AI 各写一版，挑写得干净的那份合。额度会翻倍，但比合进去再返工便宜。</p>
+<p>要动十几个文件的大改动，先让 AI 把改造计划写成一份 <code>SPEC.md</code>：改哪些地方、不改哪些、怎么算做完。你拍板了，再让它动代码。</p>
+<h4>第 4 步：把力气从写代码挪到设关卡和审改动上</h4>
+<p>用上 ADE 之后，AI 写代码的速度翻了几倍，人审代码的速度一点没涨。</p>
+<figure><img src="img/13.jpg" alt="几条流水线同时往外送代码，最后都堵在一个人审代码的台子前" loading="lazy"><figcaption>几条流水线同时往外送代码，最后都堵在一个人审代码的台子前</figcaption></figure>
+<p>开头那个场景，三个 AI 各干各的。换成四五个 worktree 同时跑，半小时就能交回上千行改动。</p>
+<p>审到第三份，人就开始走神；一烦，直接点合并。藏在边角里的 bug，反而比自己手写的时候更快溜进主分支。</p>
+<p>办法有两个。</p>
+<p>一是让机器先挡一道。给项目配好类型检查、代码规范检查和核心的单元测试，要求 AI 交活之前自己先跑通，没过就别来找你。</p>
+<p>二是像给同事审代码那样留意见。看到不对的地方，别自己下场改，直接在那一行写一句「这里为什么这么写」，打回去让 AI 重做。</p>
+<p>出门在外，手机只用来批高风险的命令和合并，别在小屏上硬看几百行代码。</p>
+<figure><img src="img/14.jpg" alt="在改动的某一行留意见，一键叫 Claude Code 去改" loading="lazy"><figcaption>在改动的某一行留意见，一键叫 Claude Code 去改</figcaption></figure>
+<h3>06　每天只跑一两个 AI，用不着装 ADE</h3>
+<p>如果你现在一天就开一两个 Claude Code，继续用官方端或者终端就够了。多装一个软件，反而多一层要信任的东西。</p>
+<figure><img src="img/15.jpg" alt="每天只放飞一两架纸飞机，用不着先建一座巨型机场塔台" loading="lazy"><figcaption>每天只放飞一两架纸飞机，用不着先建一座巨型机场塔台</figcaption></figure>
+<p>想在电脑和手机之间来回切、手里有好几个订阅，装 T3 Code。但装完先做两件事：权限改成「要确认」，加环境变量把遥测关掉。</p>
+<p>它在遥测上确实花掉了信任，但碰登录文件那段代码已经删了，其他问题都能自己关掉。手机上接着管 AI 这件事，眼下还没有比它更顺的。</p>
+<p>每天固定开三四个任务，还想让机器人半夜帮你修报警、每周巡检，装 Orca。但别把生产环境的密钥放进机器人的环境变量里。</p>
+<p>两个都装也不冲突。日常零碎的活、出门用手机盯进度，交给 T3 Code；集中攻一个大功能、要铺开好几个分支同时验页面，再开 Orca。</p>
+<p>团队的活都排在 Linear 或 Jira 里，看看 Emdash。大项目最怕 AI 写偏，看看 Traycer。</p>
+<p>整天泡在终端里，留在 Warp。写大型 Java、C# 项目离不开 JetBrains 那套工具的，等 Air 就行。</p>
+<p>不管装哪个，都别当成长期家当。这门生意几乎没有护城河，Conductor 说要关门的那几天，替代品就冒出来一长串。</p>
+<p>今天的 Orca 和 T3 Code，三个月后可能就换了名字、换了东家。</p>
+<p>一个 AI 的流程还没跑顺之前，也别急着上一群。需求写不清、测试跑不稳的时候，同时开五个 worktree，只会让你同时收到五份要返工的代码。</p>
+<h2 class="refs-h">参考资料</h2>
+<p class="refs">01　GitHub 公开数据：stablyai/orca、pingdotgg/t3code、ParadevAI/Paradev、generalaction/emdash、traycerai/traycer、warpdotdev/warp，2026-12-10 核对<br> 02　Orca 官方 README（github.com/stablyai/orca）<br> 03　T3 Code 官方 README、遥测说明文档、PR #42299（github.com/pingdotgg/t3code）<br> 04　Paradev 官方 README、LICENSE 改为 MIT 的提交（#9356，2026-11-04）、定价页（paradev.com/pricing）<br> 05　Emdash Classic 官方 README（github.com/generalaction/emdash）<br> 06　Traycer 官网与定价页（traycer.ai）<br> 07　JetBrains Air 官网（jetbrains.com/air）；VS Code 官方博客 2026-10-28<br> 08　Grok 官方：Cursor is now Grok Build（grok.com/news/cursor-is-now-grok-build）<br> 09　Conductor 官网与更新日志（conductor.build）<br> 10　Automater News：Superset Rebrands to Paradev, Raises $11.5M，2026-10-26<br> 11　GitKraken：6 Agentic Development Environments Compared (2026)，2026-10-28<br> 12　Indie Hackers，2026-11-13：An app for AI coding agents that's joining Meta now says it won't wind down</p>
+  </div>
+
+  <p class="post-foot">本文首发于公众号「AI产品经理 Leo」，2026.12.10。<a href="https://mp.weixin.qq.com/s/2026z9BqR9dPaW9XAFSjHQ" target="_blank" rel="noopener">查看原文 ↗</a></p>
+</article>
+
+<nav class="proj-nav-strip" aria-label="更多文章">
+  <span class="pn-side pn-prev pn-disabled"><span class="pn-dir">← 上一篇</span><span class="pn-name">没有了</span></span>
+  <a class="pn-side pn-next" href="../agent/index.html"><span class="pn-dir">下一篇 →</span><span class="pn-name">2026 Personal Agent 全景拆解：开源三杰、海外三巨头、国内双雄，到底谁在真办事？</span><span class="pn-tag">AI Agent · 2026.12.09</span></a>
+</nav>
+
+</body>
+</html>

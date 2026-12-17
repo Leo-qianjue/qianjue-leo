@@ -13,6 +13,8 @@
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2m4-2v2m-6 4h2m2-2v2h2"/></symbol>
   <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0C17.8 12.6 19.4 14.2 32 16 19.4 17.8 17.8 19.4 16 32 14.2 19.4 12.6 17.8 0 16 12.6 14.2 14.2 12.6 16 0" fill="currentColor" stroke="none"/></symbol>
 </svg>
 <header>
@@ -120,13 +122,17 @@
   </section>
   <section class="block" id="notes">
     <div class="heading"><h2>思考随笔</h2><em>Notes</em></div>
-    <details><summary><small>01 &nbsp;/&nbsp; AI 产品</small><strong>创作工具，能不能晚一点给答案？</strong></summary>
+    <a class="note" href="notes/ade/index.html"><small>01 &nbsp;/&nbsp; AI 编程</small><strong>同时开三个 AI 写代码，编辑器就不够用了：Orca、T3 Code 和这一波 ADE 怎么选</strong><time datetime="2026-12-10">2026.12.10</time><svg><use href="#diagonal"/></svg></a>
+    <a class="note" href="notes/agent/index.html"><small>02 &nbsp;/&nbsp; AI Agent</small><strong>2026 Personal Agent 全景拆解：开源三杰、海外三巨头、国内双雄，到底谁在真办事？</strong><time datetime="2026-12-09">2026.12.09</time><svg><use href="#diagonal"/></svg></a>
+    <a class="note" href="notes/prompt/index.html"><small>03 &nbsp;/&nbsp; 提示词</small><strong>提示词越长越专业？GPT-5.5 说不是</strong><time datetime="2026-04-30">2026.04.30</time><svg><use href="#diagonal"/></svg></a>
+    <a class="note" href="notes/codex/index.html"><small>04 &nbsp;/&nbsp; AI 编程</small><strong>Codex 比 Claude Code 强在哪？不是模型，而是它让我敢把活交出去</strong><time datetime="2026-04-29">2026.04.29</time><svg><use href="#diagonal"/></svg></a>
+    <details><summary><small>05 &nbsp;/&nbsp; AI 产品</small><strong>创作工具，能不能晚一点给答案？</strong></summary>
       <div class="essay"><p>输入「我想写一写独居」，屏幕很快就能铺满一份提纲。自由、孤独、自我成长。每个词都合理，但没有一个词能让我接着写下去。</p><p>换成一个小问题试试。「第一次觉得屋里只剩自己，是什么时候？」</p><p>也许是搬家的第一晚，也许是第二天煮面，发现锅里下了两人份。那个瞬间才是一篇文章的开头。我希望创作工具能把这几秒的空白留给写字的人。</p></div>
     </details>
-    <details><summary><small>02 &nbsp;/&nbsp; 交互设计</small><strong>一个可以后悔的按钮</strong></summary>
+    <details><summary><small>06 &nbsp;/&nbsp; 交互设计</small><strong>一个可以后悔的按钮</strong></summary>
       <div class="essay"><p>调色时，我经常会在两个蓝色之间犹豫。点一下，新的很好看，可刚才那个蓝，好像更适合夜景。</p><p>如果前一个颜色就摆在旁边，我会敢把滑块拖得更远。撤销按钮也有类似的作用。它平时占不了多大地方，却能让人愿意多试一次。</p><p>设计一项新功能时，可以先想想，用户试过之后，怎么回到原来的位置？</p></div>
     </details>
-    <details><summary><small>03 &nbsp;/&nbsp; 观察</small><strong>给城市留一点暗部</strong></summary>
+    <details><summary><small>07 &nbsp;/&nbsp; 观察</small><strong>给城市留一点暗部</strong></summary>
       <div class="essay"><p>拍夜景最容易做的一件事，就是把每个角落都提亮。墙面的纹理出来了，路牌也看清了，那盏吸引我停下来的灯却变得普通。</p><p>后来再看夜景，我喜欢先找画面里最暗的地方。它决定了那盏灯能亮到什么程度。</p></div>
     </details>
   </section>
@@ -139,8 +145,13 @@
     <div class="sky" aria-hidden="true"></div>
     <p class="label">Get in touch</p>
     <h2>聊聊你的想法。</h2>
-    <p class="reach">微信：GYLbcz</p>
-    <a class="solid" href="mailto:qianjuege123@gmail.com">qianjuege123@gmail.com <svg><use href="#diagonal"/></svg></a>
+    <div class="reach">
+      <button class="outline wechat" type="button" data-copy="GYLbcz" data-name="微信号" aria-describedby="wechat-qr">微信：GYLbcz <svg><use href="#qr"/></svg>
+        <span class="qr" id="wechat-qr" role="tooltip"><img src="wechat.jpg" alt="微信二维码"><span>扫一扫，加我微信</span></span>
+      </button>
+      <button class="solid" type="button" data-copy="qianjuege123@gmail.com" data-name="邮箱">qianjuege123@gmail.com <svg><use href="#copy"/></svg></button>
+    </div>
+    <p class="toast" role="status" aria-live="polite"></p>
   </section>
   <footer><span>© 2026 耀霖 Leo</span><a class="plain" href="#top">回到顶部 <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
 </main>

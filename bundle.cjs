@@ -28,12 +28,16 @@ const projects = [
   {id:'case-sales', title:'智能营销助手', dir:'cases/sales/', background:'#050609'},
   {id:'case-rag', title:'智能座舱知识库', dir:'cases/rag/', background:'#050609'},
   {id:'case-agent', title:'Amoo 个人助理 Agent', dir:'cases/agent/', background:'#050609'},
+  {id:'note-ade', title:'同时开三个 AI 写代码，编辑器就不够用了', dir:'notes/ade/', background:'#050609'},
+  {id:'note-agent', title:'2026 Personal Agent 全景拆解', dir:'notes/agent/', background:'#050609'},
+  {id:'note-prompt', title:'提示词越长越专业？GPT-5.5 说不是', dir:'notes/prompt/', background:'#050609'},
+  {id:'note-codex', title:'Codex 比 Claude Code 强在哪？', dir:'notes/codex/', background:'#050609'},
 ];
 const frames = projects.map(({id, title, dir, background, allow}) => {
   const page = inlinePage(dir)
     .replace(/href="\.\.\/\.\.\/index\.html#(\w+)"/g, 'href="#$1"')
-    // Case studies link to each other as ../<name>/index.html.
-    .replace(/href="\.\.\/(\w+)\/index\.html"/g, 'href="#case-$1"')
+    // Case studies and notes link to siblings as ../<name>/index.html.
+    .replace(/href="\.\.\/(\w+)\/index\.html"/g, (_, name) => `href="#${id.split('-')[0]}-${name}"`)
     .replace('</body>', () => inPageLinks + '\n</body>');
   return `<style>
 #${id}{display:none}
