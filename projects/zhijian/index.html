@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>纸间 · 公众号排版</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <a class="return" href="../../index.html#work" target="_top" aria-label="返回作品" title="返回作品">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </a>
+      <div><h1>纸间 <span>公众号排版</span></h1><p>专注内容，让排版恰到好处。</p></div>
+    </div>
+    <div class="actions">
+      <input hidden type="file" id="import-file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+      <button id="import-button">导入 Markdown</button>
+      <button id="export-button">导出 Markdown</button>
+      <button id="copy-button">复制富文本 <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <section class="settings" aria-label="排版设置">
+    <div class="templates" role="group" aria-label="排版模板">
+      <span>排版模板</span>
+      <button data-template="essay" aria-pressed="true">长文阅读</button>
+      <button data-template="review" aria-pressed="false">产品复盘</button>
+    </div>
+    <label>字号
+      <select id="font-size">
+        <option value="14">14 px</option><option value="15">15 px</option>
+        <option value="16" selected>16 px</option><option value="17">17 px</option>
+        <option value="18">18 px</option><option value="20">20 px</option>
+      </select>
+    </label>
+    <label>行距
+      <select id="line-height">
+        <option value="1.6">1.6 倍</option><option value="1.8" selected>1.8 倍</option>
+        <option value="2">2.0 倍</option><option value="2.2">2.2 倍</option>
+      </select>
+    </label>
+    <label>主题色 <input type="color" id="theme-color" value="#277568"><span id="color-value">#277568</span></label>
+    <span class="local">仅在本机保存</span>
+  </section>
+  <main>
+    <section class="editor panel" aria-labelledby="editor-heading">
+      <div class="heading"><h2 id="editor-heading">Markdown <span>编辑</span></h2><span id="save-state" role="status">准备就绪</span></div>
+      <div class="toolbar"><span>用 # 标题、**加粗**、&gt; 引用组织文章</span><button id="sample-button">载入示例</button></div>
+      <textarea id="markdown" aria-label="Markdown 文章" spellcheck="false" placeholder="从一个标题开始，写下你的想法…"></textarea>
+      <div class="info"><span id="word-count"></span><span>自动保存正文与排版设置</span></div>
+    </section>
+    <section class="preview panel" aria-labelledby="preview-heading">
+      <div class="heading"><h2 id="preview-heading">排版预览 <span>实时更新</span></h2><span id="template-name">长文阅读</span></div>
+      <div class="preview-scroll" tabindex="0" aria-label="滚动查看预览">
+        <div class="paper">
+          <div class="paper-label">文章预览 · LOCAL DRAFT</div>
+          <article id="output" aria-label="文章排版预览"></article>
+        </div>
+      </div>
+      <div class="info"><span>复制后，手动粘贴到公众号编辑器</span><span>发布前请预览确认</span></div>
+    </section>
+  </main>
+  <footer>
+    <span>纸间</span>
+    <span>不上传文章 · 暂不加载图片与在线图表</span>
+  </footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script src="vendor/markdown-it.min.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

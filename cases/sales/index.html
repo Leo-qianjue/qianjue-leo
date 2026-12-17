@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>智能营销助手 · 项目案例 · 耀霖 Leo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../case.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-left">
+    <a class="top-back" href="../../index.html#projects" target="_top">← 耀霖 · LEO</a>
+    <span class="top-dot"></span>
+  </div>
+  <div class="top-right">
+    <span class="hidden-mobile">项目 № 003 / 003</span>
+  </div>
+</header>
+
+<div class="ph">
+  <div class="ph-meta">
+    <span>项目 № 003 · 案例研究</span>
+    <span class="ticker">● 已上线 · 面向一线销售</span>
+    <span>2023.03 — 2023.12</span>
+  </div>
+  <h1>智能营销<br>助手（<span class="red">LLM + RAG</span>）<span class="red">.</span></h1>
+  <p class="dek">给一线销售一个「随问随答、答得准」的助手。从场景定义、知识库与检索方案、模型选型与数据策略，一路做到评测上线，5 轮迭代后复杂咨询采纳率提升 50%。</p>
+  <div class="ph-byline">
+    <span><strong>角色</strong>AI 产品经理 · 0→1 负责</span>
+    <span><strong>团队</strong>带领 8 人语料与业务专家团队</span>
+    <span><strong>规模</strong>2000+ 条训练语料 · 5 轮评测</span>
+    <span><strong>结果</strong>新人培训 21 天 → 7 天</span>
+  </div>
+</div>
+
+<section class="hero-metric">
+  <div class="metric-frame">
+    <div class="metric-label">
+      <span>核心指标 · KEY METRIC</span>
+      <span>新手销售培训周期</span>
+    </div>
+    <div class="metric-num">
+      <span class="from">21</span><span class="arrow">→</span><span class="to">7<small> 天</small></span>
+    </div>
+    <p class="metric-caption">— 新手销售从入职到能独立接待的培训周期。<br>事实照知识库原文答、附出处；话术靠微调变专业；长回答整理成参数对比表和卖点卡片，新人看得懂、记得住。</p>
+    <div class="metric-supplementary">
+      <div class="metric-sup">
+        <div class="metric-sup-num red">+50%</div>
+        <div class="metric-sup-label">复杂购车咨询采纳率</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">5<small> 轮</small></div>
+        <div class="metric-sup-label">评测迭代</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">2000<small>+</small></div>
+        <div class="metric-sup-label">垂直领域训练语料</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">≥95<small>%</small></div>
+        <div class="metric-sup-label">专家抽检合格率</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="body">
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">01 / 背景</div>
+        <h2 class="section-h2">车型、竞品、政策<br>一直在变，<br>新人要学 <span class="red">21</span> 天</h2>
+      </div>
+      <div class="section-meta">CONTEXT</div>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <p><strong>车型与竞品迭代快，金融政策变动频繁</strong>。一线销售要记的东西多、变得快，学习成本高，新人培训周期长达 21 天。</p>
+        <p>直接上通用大模型也不行：它<em>不懂自家车型</em>，还容易<em>编造政策</em>。</p>
+        <p>目标只有一个：让销售面对客户时，<strong>随问随答、答得准</strong>。</p>
+      </div>
+      <div class="card">
+        <div class="card-label">一线高频咨询</div>
+        <div class="card-body">
+          <p>车型参数 · 竞品对比</p>
+          <p>金融与置换政策</p>
+          <p>异议处理 · 需求挖掘</p>
+        </div>
+        <div class="card-by">— 访谈一线销售与培训负责人后梳理，按优先级排序</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">02 / 我做了什么</div>
+        <h2 class="section-h2">先分清<br>哪些<span class="red">必须照原文</span>，<br>哪些可以<span class="red">靠模型</span><span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">APPROACH</div>
+    </div>
+    <div class="prose lead">
+      <p>我把销售的问题分成两类。<strong>参数、价格、政策等事实类</strong>，必须照知识库回答，查不到就直说；<strong>异议处理、需求挖掘等话术类</strong>，靠模型微调提升专业度。</p>
+      <p>知识库规划了五类来源，统一定义文档切分方式、车型 / 版本 / 生效时间等标签和更新机制，过期政策及时下线。</p>
+    </div>
+    <div class="domains" style="--cols:5">
+      <div class="domain">
+        <div class="domain-num">01</div>
+        <div class="domain-name"><span class="red">车型手册</span></div>
+        <div class="domain-count">事实类</div>
+        <div class="domain-desc">车型参数与功能，按车型、版本打标签。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">02</div>
+        <div class="domain-name"><span class="red">配置表</span></div>
+        <div class="domain-count">事实类</div>
+        <div class="domain-desc">为「多车型对比」「多条件推荐」单独设计检索规则。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">03</div>
+        <div class="domain-name"><span class="red">金融政策</span></div>
+        <div class="domain-count">事实类</div>
+        <div class="domain-desc">标注生效时间，过期政策及时下线。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">04</div>
+        <div class="domain-name"><span class="red">竞品资料</span></div>
+        <div class="domain-count">事实类</div>
+        <div class="domain-desc">支撑竞品对比类咨询，回答附引用出处。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">05</div>
+        <div class="domain-name"><span class="red">优秀话术</span></div>
+        <div class="domain-count">话术类</div>
+        <div class="domain-desc">异议处理、需求挖掘的范本，配合微调提升专业度。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">03 / 关键决策</div>
+        <h2 class="section-h2">三个让销售<br><span class="red">真</span>用起来的<br>决定</h2>
+      </div>
+      <div class="section-meta">KEY DECISIONS</div>
+    </div>
+    <div class="decisions">
+      <div class="decision">
+        <div class="decision-num">01.</div>
+        <div>
+          <div class="decision-h">知识库检索 <span class="red">+</span> 模型微调</div>
+          <div class="decision-p">价格、政策等事实类回答基于知识库原文并附出处，方便销售当场核对；话术类回答通过微调提升专业度。两件事分开解决，而不是指望一个模型全都背下来。</div>
+        </div>
+        <div class="decision-impact"><strong>显著减少</strong> 编造政策问题 · 回答可溯源</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">02.</div>
+        <div>
+          <div class="decision-h">先用 Demo <span class="red">验证</span>，再换模型</div>
+          <div class="decision-p">先基于 ChatGLM-6B 私有化部署搭出 Demo，用真实咨询验证效果。上下文长度和复杂推理能力不够用，推动切换到 Qwen-14B-Chat。</div>
+        </div>
+        <div class="decision-impact"><strong>ChatGLM-6B → Qwen-14B-Chat</strong> · 私有化部署</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">03.</div>
+        <div>
+          <div class="decision-h">回答写成<span class="red">新人</span>看得懂的样子</div>
+          <div class="decision-p">系统提示词统一「资深销售顾问」人设，回答结构是「先分析过程，再给建议话术」；长回答整理成参数对比表、卖点要点等卡片，方便新人快速理解和记忆。</div>
+        </div>
+        <div class="decision-impact"><strong>21 天 → 7 天</strong> 新手销售培训周期</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">04 / 推进节奏</div>
+        <h2 class="section-h2">三个阶段<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">0 → 1 · 5 ROUNDS OF EVAL</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-stage">
+        <div class="tl-num">阶段 1</div>
+        <div class="tl-name">场景梳理</div>
+        <div class="tl-when">找准销售真正问什么</div>
+        <ul class="tl-list">
+          <li>访谈一线销售与培训负责人</li>
+          <li>梳理高频咨询并排出优先级</li>
+          <li>问题分为事实类 / 话术类</li>
+        </ul>
+      </div>
+      <div class="tl-stage">
+        <div class="tl-num">阶段 2</div>
+        <div class="tl-name">方案与 Demo</div>
+        <div class="tl-when">知识库 · 检索 · 模型</div>
+        <ul class="tl-list">
+          <li>五类知识来源、切分与标签</li>
+          <li>ChatGLM-6B 私有化 Demo</li>
+          <li>切换 Qwen-14B-Chat</li>
+          <li>提示词人设与卡片化回答</li>
+        </ul>
+      </div>
+      <div class="tl-stage active">
+        <div class="tl-num">阶段 3</div>
+        <div class="tl-name">语料与评测</div>
+        <div class="tl-when">5 轮评测 · 上线跟踪</div>
+        <ul class="tl-list">
+          <li>8 人团队按规范生产 2000+ 条语料</li>
+          <li>自检 → 交叉互检 → 专家抽检</li>
+          <li>每轮错题分线修复、下轮复测</li>
+          <li>上线后持续跟踪采纳率</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">05 / 结果</div>
+        <h2 class="section-h2">数字<span class="red">+</span><br>方法<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">OUTCOMES</div>
+    </div>
+    <div class="outcomes">
+      <div class="outcome hot">
+        <div class="outcome-num">+50<small>%</small></div>
+        <div class="outcome-label">复杂购车咨询回复采纳率</div>
+        <div class="outcome-note">口径：被销售复制使用的复杂咨询回答占比</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">7<small> 天</small></div>
+        <div class="outcome-label">新手销售培训周期</div>
+        <div class="outcome-note">原来 21 天</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">≥95<small>%</small></div>
+        <div class="outcome-label">专家抽检合格率</div>
+        <div class="outcome-note">2000+ 条垂直领域语料按期交付</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>语料要求覆盖<strong>场景配比、难度分层、分析过程写法</strong>，由我带领 8 人语料与业务专家团队按规范生产。</p>
+      <p>质检分三级：<strong>自检 → 交叉互检 → 专家抽检</strong>。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">06 / 评测</div>
+        <h2 class="section-h2">每道错题，<br>拆到<span class="red">三条线</span>去修</h2>
+      </div>
+      <div class="section-meta">EVALUATION</div>
+    </div>
+    <div class="prose lead">
+      <p>联合业务专家制定<strong>准确性、政策合规、话术可用</strong>三项打分标准。每轮答错的问题按原因拆开，分别修复，下一轮复测。</p>
+    </div>
+    <div class="reflections">
+      <div class="reflection">
+        <div class="reflection-num">01</div>
+        <div class="reflection-text"><em>知识库缺内容</em> —— 资料里本来就没有。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">02</div>
+        <div class="reflection-text"><em>检索没找准</em> —— 资料有，但没找回来。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">03</div>
+        <div class="reflection-text"><em>模型答错</em> —— 资料找对了，回答还是错。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="proj-nav-strip" aria-label="项目切换">
+  <a class="pn-side pn-prev" href="../rag/index.html" target="_top">
+    <span class="pn-dir">← 上一个项目</span>
+    <span class="pn-num">№.002</span>
+    <span class="pn-name">智能座舱知识库</span>
+    <span class="pn-tag">RAG · 2024 — 2025 · 32% → 90%</span>
+  </a>
+  <span class="pn-side pn-next pn-disabled">
+    <span class="pn-dir">下一个项目 →</span>
+    <span class="pn-num">—</span>
+    <span class="pn-name">这是最早的一个</span>
+    <span class="pn-tag">2023</span>
+  </span>
+</nav>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">项目 №.003 · 智能营销助手 · LLM + RAG · 采纳率 +50% · 培训 21 天 → 7 天 · 项目 №.003 · 智能营销助手 · LLM + RAG · 采纳率 +50% · 培训 21 天 → 7 天 ·</div>
+</div>
+
+</body>
+</html>

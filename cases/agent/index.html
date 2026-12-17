@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amoo 个人助理 Agent · 项目案例 · 耀霖 Leo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../case.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-left">
+    <a class="top-back" href="../../index.html#projects" target="_top">← 耀霖 · LEO</a>
+    <span class="top-dot"></span>
+  </div>
+  <div class="top-right">
+    <span class="hidden-mobile">项目 № 001 / 003</span>
+  </div>
+</header>
+
+<div class="ph">
+  <div class="ph-meta">
+    <span>项目 № 001 · 案例研究</span>
+    <span class="ticker">● 首版上线 · 阶跃星辰 STEPX Neo</span>
+    <span>2025.09 — 2026.10</span>
+  </div>
+  <h1>Amoo 个人<br>助理 <span class="red">Agent.</span></h1>
+  <p class="dek">手机上的系统级个人助理，从「能聊天」走向「能替用户把事办完」。0→1 负责核心产品定义、规则交互与评测迭代，打通「规划 → 记忆 → 工具 / Skill 调用 → 卡片交付」闭环。</p>
+  <div class="ph-byline">
+    <span><strong>角色</strong>AI 产品经理 · 核心链路</span>
+    <span><strong>团队</strong>约 15 位产品经理 · 算法 / 框架 / 设计 / 研发</span>
+    <span><strong>范围</strong>规划 · 记忆 · 工具调用 · Skill</span>
+    <span><strong>结果</strong>首版上线闭环</span>
+  </div>
+</div>
+
+<section class="hero-metric">
+  <div class="metric-frame">
+    <div class="metric-label">
+      <span>核心指标 · KEY METRIC</span>
+      <span>记忆模块 · 真机评测</span>
+    </div>
+    <div class="metric-num">
+      <span class="from">26.7%</span><span class="arrow">→</span><span class="to">90%</span>
+    </div>
+    <p class="metric-caption">— 记忆评测 2 分率：回答能直接交给用户的题目比例。<br>首轮摸底定位 33 条问题，按原因分别修复后 45 题全量回归。上线标准：2 分率 ≥80%、0 分率 &lt;5%、删除残留 &lt;5%。</p>
+    <div class="metric-supplementary">
+      <div class="metric-sup">
+        <div class="metric-sup-num red">4~5 → 1~2 步</div>
+        <div class="metric-sup-label">三方调用渲染链路</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">≥90<small>%</small></div>
+        <div class="metric-sup-label">提醒分流准确率 · 97 条自测</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">184<small> 条</small></div>
+        <div class="metric-sup-label">工具调用评测集</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">27<small> 个</small></div>
+        <div class="metric-sup-label">重写的高频能力描述</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="body">
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">01 / 背景</div>
+        <h2 class="section-h2">能聊天，<br>不等于能<span class="red">办事.</span></h2>
+      </div>
+      <div class="section-meta">CONTEXT</div>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <p>手机 AI 助理要从聊天走向办事，卡在四个地方：</p>
+        <p>—— <strong>聊天与办事边界模糊</strong>，提醒类请求该进哪个通道说不清；</p>
+        <p>—— <strong>跨会话记忆失效</strong>，用户要反复交代，记错了看不到，也删不干净；</p>
+        <p>—— <strong>三方调用链路长</strong>，授权和渲染容易断；</p>
+        <p>—— <strong>自然语言下 Skill 命中不稳</strong>，强依赖固定指令才能触发。</p>
+      </div>
+      <div class="card">
+        <div class="card-label">一句话走完四个模块 · 示例</div>
+        <div class="card-body">
+          <p><q>帮我查明天上海到北京 9 点后出发的高铁，顺便挑家虹桥附近 500 以内的酒店。</q></p>
+        </div>
+        <div class="card-by">规划：建异步任务、拆成两个子任务 → 记忆：带上出行偏好 → Skill 路由 → 工具调用：授权检查、调用、出卡</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">02 / 我做了什么</div>
+        <h2 class="section-h2">四个模块，<br>一条<span class="red">能交付结果</span>的<br>链路<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">APPROACH</div>
+    </div>
+    <div class="prose lead">
+      <p>四个痛点对应四个模块，每个模块我都负责产品定义、规则交互和评测验收，最后串成「规划 → 记忆 → 工具 / Skill 调用 → 卡片交付」一条链路。</p>
+    </div>
+    <div class="domains">
+      <div class="domain">
+        <div class="domain-num">01</div>
+        <div class="domain-name"><span class="red">规划</span> PLAN</div>
+        <div class="domain-count">Chat / Task 准入 · 四通道路由</div>
+        <div class="domain-desc">持久产物、外部操作、调研决策、独立材料加工进入异步 Task，在首屏、灵动岛、会话中心追踪进度；闹钟 / 倒计时 / 日程 / Cron Job 唯一路由。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">02</div>
+        <div class="domain-name"><span class="red">记忆</span> MEMORY</div>
+        <div class="domain-count">五段生命周期 · 四层冲突优先级</div>
+        <div class="domain-desc">获取 → 沉淀 → 合并 → 使用 → 纠错删除；手动修改 &gt; 对话显式纠正 &gt; 首次设定 &gt; 系统推断。常驻画像存端侧，全量记忆云端按需召回。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">03</div>
+        <div class="domain-name"><span class="red">工具</span> TOOLS</div>
+        <div class="domain-count">MCP · CLI · A2A</div>
+        <div class="domain-desc">携程 / 高德 / 值得买 / 咪咕 MCP，飞书 / 企微 CLI，微信 A2A。调用前授权拦截，调用中过程可读，调用后双通道出卡。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">04</div>
+        <div class="domain-name"><span class="red">Skill</span></div>
+        <div class="domain-count">L1 / L2 隐式路由 · @ / + 显式引用</div>
+        <div class="domain-desc">L1 别名识别，L2 语义匹配、冲突裁决与多能力拆解；打通水产市场 Skill 专区、真机测试、安审标识与版本更新。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">03 / 关键决策</div>
+        <h2 class="section-h2">三个让 Agent<br><span class="red">靠得住</span>的<br>决定</h2>
+      </div>
+      <div class="section-meta">KEY DECISIONS</div>
+    </div>
+    <div class="decisions">
+      <div class="decision">
+        <div class="decision-num">01.</div>
+        <div>
+          <div class="decision-h">Render Deferred <span class="red">双通道</span></div>
+          <div class="decision-p">三方工具返回的数据不再整包塞给模型：精简文本送模型生成摘要，renderId 走旁路，由端侧拉取结构化数据渲染卡片。落地高德 4 类端内卡片和微信 A2A 发送确认。</div>
+        </div>
+        <div class="decision-impact"><strong>4~5 步 → 1~2 步</strong> 调用渲染链路</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">02.</div>
+        <div>
+          <div class="decision-h">宁可砍功能，<span class="red">不做删不干净</span></div>
+          <div class="decision-p">恢复记忆时「只保留一部分」，当时技术上做不到百分之百可靠；而用户最不满的正是「说删了却没删」。于是去掉删除按钮，只保留恢复初始状态（端云一起清空），单条到画像、风格、备忘里删。删除再打上标记，云端整理结果先和已删集合比对，解决「删了又冒出来」。</div>
+        </div>
+        <div class="decision-impact"><strong>&lt;5%</strong> 删除残留率 · 上线安全底线</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">03.</div>
+        <div>
+          <div class="decision-h">能用规则定的，<span class="red">不交给模型猜</span></div>
+          <div class="decision-p">定义 Chat 与 Task 的准入边界；闹钟、倒计时、日程、Cron Job 四个通道做唯一路由，配模糊时间兜底规则；思考过程按「意图总结 → 记忆与工具思考 → 约束总结 → 产物卡」四段忠实呈现。</div>
+        </div>
+        <div class="decision-impact"><strong>≥90%</strong> 提醒分流准确率 · 97 条自测集</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">04 / 记忆模块节奏</div>
+        <h2 class="section-h2">取舍 / 摸底 / 验收<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">2026 · MEMORY MODULE</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-stage">
+        <div class="tl-num">2026.07 — 08</div>
+        <div class="tl-name">取舍</div>
+        <div class="tl-when">先保证可靠，再做全</div>
+        <ul class="tl-list">
+          <li>7/29 挂起删除按钮</li>
+          <li>8/5 改为恢复初始状态，端云一起清空</li>
+          <li>8/22 补齐关闭记忆开关后的规则</li>
+        </ul>
+      </div>
+      <div class="tl-stage">
+        <div class="tl-num">2026.09 上旬</div>
+        <div class="tl-name">首轮摸底</div>
+        <div class="tl-when">2 分率 26.7%</div>
+        <ul class="tl-list">
+          <li>48 题真机测试，有效 45 题</li>
+          <li>定位 33 条问题，记忆不完整占 45.2%</li>
+          <li>回答打分和过程查因分开</li>
+          <li>按原因修复，45 题全量回归到 90%</li>
+        </ul>
+      </div>
+      <div class="tl-stage active">
+        <div class="tl-num">2026.09 中旬</div>
+        <div class="tl-name">正式评测</div>
+        <div class="tl-when">按上线标准验收</div>
+        <ul class="tl-list">
+          <li>7 类场景 × 12 类能力，120 题</li>
+          <li>9/15 开测，9/20 出结果</li>
+          <li>2 分率 ≥80%、0 分率 &lt;5%</li>
+          <li>删除残留率 &lt;5% 作为安全底线</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">05 / 结果</div>
+        <h2 class="section-h2">数字<span class="red">+</span><br>评测资产<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">OUTCOMES</div>
+    </div>
+    <div class="outcomes">
+      <div class="outcome hot">
+        <div class="outcome-num">90<small>%</small></div>
+        <div class="outcome-label">记忆评测 2 分率</div>
+        <div class="outcome-note">首轮 26.7%，达标上线</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">1~2<small> 步</small></div>
+        <div class="outcome-label">三方调用渲染链路</div>
+        <div class="outcome-note">原来 4~5 步</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">≥90<small>%</small></div>
+        <div class="outcome-label">提醒分流准确率</div>
+        <div class="outcome-note">97 条自测集验证</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>冷启动没有线上数据可挑题，评测集是从「用户拿助理做什么」倒推出来的：</p>
+      <p>—— <strong>记忆</strong>：7 类场景 × 12 类能力，120 题，回答打分和过程归因分开；</p>
+      <p>—— <strong>提醒分流</strong>：97 条自测集；</p>
+      <p>—— <strong>工具调用</strong>：184 条 L1 / L2 调用 Benchmark，携程 MCP 按单 / 双 / 多工具做 Badcase 聚类归因（渲染失败、文案与卡片不符、意图漏识别等），回复与调用链路解耦排查回归。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">06 / 反思</div>
+        <h2 class="section-h2">回看的话，<br><span class="red">还没做到</span>的</h2>
+      </div>
+      <div class="section-meta">LESSONS</div>
+    </div>
+    <div class="reflections">
+      <div class="reflection">
+        <div class="reflection-num">01</div>
+        <div class="reflection-text">首版<em>埋点</em>只覆盖了记忆开关和恢复初始状态，没覆盖打开记忆页、单条修改、单条删除，所以还算不出记忆对留存的作用。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">02</div>
+        <div class="reflection-text">记忆开关<em>默认打开</em>，直接比较开和没开，会把本来就活跃的用户算进去，得找使用频次相近的用户来对比。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">03</div>
+        <div class="reflection-text">首轮题目<em>偏简单</em>，没走复杂任务专用的找回流程，测不出复杂任务的真实水平。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">07 / 下一步</div>
+        <h2 class="section-h2">从「记得住」<br>到「<span class="red">证明有用</span>」</h2>
+      </div>
+      <div class="section-meta">WHAT&apos;S NEXT</div>
+    </div>
+    <div class="prose">
+      <p>先<strong>补埋点</strong>：打开记忆页、单条修改、单条删除，看用户到底管不管自己的记忆，再拿使用频次相近的用户对比留存。</p>
+      <p>删除残留从评测里测，扩到<strong>线上抽查</strong>；评测补上<strong>复杂任务</strong>的题，并按场景分开看 2 分率，找出拖后腿的场景。</p>
+      <p>为了可靠先砍掉的「<em>部分保留</em>」，等技术方案成熟再做回来。</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="proj-nav-strip" aria-label="项目切换">
+  <span class="pn-side pn-prev pn-disabled">
+    <span class="pn-dir">← 上一个项目</span>
+    <span class="pn-num">—</span>
+    <span class="pn-name">这是最新的一个</span>
+    <span class="pn-tag">2025 — 2026</span>
+  </span>
+  <a class="pn-side pn-next" href="../rag/index.html" target="_top">
+    <span class="pn-dir">下一个项目 →</span>
+    <span class="pn-num">№.002</span>
+    <span class="pn-name">智能座舱知识库</span>
+    <span class="pn-tag">RAG · 2024 — 2025 · 32% → 90%</span>
+  </a>
+</nav>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">项目 №.001 · Amoo 个人助理 Agent · 规划 / 记忆 / 工具 / Skill · 26.7% → 90% · 4~5 步 → 1~2 步 · 项目 №.001 · Amoo 个人助理 Agent · 规划 / 记忆 / 工具 / Skill · 26.7% → 90% · 4~5 步 → 1~2 步 ·</div>
+</div>
+
+</body>
+</html>

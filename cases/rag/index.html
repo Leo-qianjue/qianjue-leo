@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>智能座舱知识库 · 项目案例 · 耀霖 Leo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../case.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-left">
+    <a class="top-back" href="../../index.html#projects" target="_top">← 耀霖 · LEO</a>
+    <span class="top-dot"></span>
+  </div>
+  <div class="top-right">
+    <span class="hidden-mobile">项目 № 002 / 003</span>
+  </div>
+</header>
+
+<div class="ph">
+  <div class="ph-meta">
+    <span>项目 № 002 · 案例研究</span>
+    <span class="ticker">● 已交付 · 9 款车型 · 4 个 OTA 版本</span>
+    <span>2024.01 — 2025.09</span>
+  </div>
+  <h1>智能座舱<br>知识库（<span class="red">RAG</span>）<span class="red">.</span></h1>
+  <p class="dek">让车主在车里问「这个功能怎么用」「我的车有没有」时，EVA 能答对。负责用车问答知识库的建设、质检、维护与交付，评测驱动 3 版迭代，问答准确率从 32% 提到 90%。</p>
+  <div class="ph-byline">
+    <span><strong>角色</strong>AI 产品经理 · 知识与评测</span>
+    <span><strong>协作</strong>座舱功能产品 · 车控 · 售后 · 算法</span>
+    <span><strong>规模</strong>治理后知识 2 万+ 条</span>
+    <span><strong>沉淀</strong>入库与维护规范 · 2000 条评测样本</span>
+  </div>
+</div>
+
+<section class="hero-metric">
+  <div class="metric-frame">
+    <div class="metric-label">
+      <span>核心指标 · KEY METRIC</span>
+      <span>评测驱动 · 3 版迭代</span>
+    </div>
+    <div class="metric-num">
+      <span class="from">32%</span><span class="arrow">→</span><span class="to">90%</span>
+    </div>
+    <p class="metric-caption">— 用车问答准确率。<br>知识按车型和版本治理干净，切分从按段落改成按功能结构，每次改动前跑全量样本回归。</p>
+    <div class="metric-supplementary">
+      <div class="metric-sup">
+        <div class="metric-sup-num red">40% → 95%</div>
+        <div class="metric-sup-label">检索前 3 条命中率</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">30% → 5%</div>
+        <div class="metric-sup-label">因内容过时导致的答错占比</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">2 周 → 4 天</div>
+        <div class="metric-sup-label">每次改动的验证周期</div>
+      </div>
+      <div class="metric-sup">
+        <div class="metric-sup-num">2 万<small>+</small></div>
+        <div class="metric-sup-label">治理后知识条目</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="body">
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">01 / 背景</div>
+        <h2 class="section-h2">多车型并行<br>OTA 频繁上新<br>知识<span class="red">写完就过时</span></h2>
+      </div>
+      <div class="section-meta">CONTEXT</div>
+    </div>
+    <div class="two-col">
+      <div class="prose">
+        <p><strong>多车型、多配置并行上市，OTA 频繁上新功能</strong>。用车知识散落在用户手册、配置表和 OTA 说明里，写完就过时。</p>
+        <p>结果是车内助手 EVA <em>常答错配置</em>，或者<em>答出已下线的旧功能</em>。</p>
+        <p>我负责的是 EVA 背后的用车问答知识库：建设、质检、维护与交付，并用运营数据和用户反馈驱动迭代，让车主随问随答、答得准。</p>
+      </div>
+      <div class="card">
+        <div class="card-label">车主最常问的两类问题</div>
+        <div class="card-body">
+          <p><q>这个功能怎么用？</q></p>
+          <p><q>我的车有没有？</q></p>
+        </div>
+        <div class="card-by">— 上线前：准确率 32%，检索前 3 条命中率 40%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">02 / 我做了什么</div>
+        <h2 class="section-h2">建一个<span class="red">可治理</span>的<br>知识库，<br>而不只是能答<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">APPROACH</div>
+    </div>
+    <div class="prose lead">
+      <p>按车型项目计划，对接座舱功能产品经理、车控及售后，收集用户手册、配置表、功能说明和 OTA 更新说明。</p>
+      <p>资料按<strong>业务含义</strong>分成四个知识域。每条知识都绑定<strong>负责人、适用车型和版本号</strong>，出了问题知道找谁、知道它适用于哪台车。</p>
+    </div>
+    <div class="domains">
+      <div class="domain">
+        <div class="domain-num">01</div>
+        <div class="domain-name"><span class="red">功能操作</span></div>
+        <div class="domain-count">用户手册 · 功能说明</div>
+        <div class="domain-desc">功能入口和操作步骤，回答「这个功能怎么用」。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">02</div>
+        <div class="domain-name"><span class="red">车型配置</span></div>
+        <div class="domain-count">配置表</div>
+        <div class="domain-desc">不同车型、不同版本的配置差异，回答「我的车有没有」。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">03</div>
+        <div class="domain-name"><span class="red">OTA 更新</span></div>
+        <div class="domain-count">OTA 更新说明</div>
+        <div class="domain-desc">新功能上线前补齐，旧功能下线后撤出检索范围。</div>
+      </div>
+      <div class="domain">
+        <div class="domain-num">04</div>
+        <div class="domain-name"><span class="red">安全提示</span></div>
+        <div class="domain-count">用户手册</div>
+        <div class="domain-desc">涉及行车安全的内容，单列一项评测标准「安全表述」。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">03 / 关键决策</div>
+        <h2 class="section-h2">三个让<br>准确率<span class="red">真</span>涨上去的<br>决定</h2>
+      </div>
+      <div class="section-meta">KEY DECISIONS</div>
+    </div>
+    <div class="decisions">
+      <div class="decision">
+        <div class="decision-num">01.</div>
+        <div>
+          <div class="decision-h">切分方式和算法<span class="red">一起定</span></div>
+          <div class="decision-p">和算法共同标注 40 份典型文档，按「功能入口 / 操作步骤 / 配置差异 / 安全提示」切分内容，替代按段落切分，让一块内容正好对应一类问题。</div>
+        </div>
+        <div class="decision-impact"><strong>40% → 95%</strong> 检索前 3 条命中率</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">02.</div>
+        <div>
+          <div class="decision-h"><span class="red">负责人 + 适用版本</span>维护机制</div>
+          <div class="decision-p">OTA 新功能上线前补齐，旧功能下线后自动撤出检索范围；每个版本输出更新清单，保证内容准确、版本清晰。</div>
+        </div>
+        <div class="decision-impact"><strong>30% → 5%</strong> 因内容过时导致的答错占比</div>
+      </div>
+      <div class="decision">
+        <div class="decision-num">03.</div>
+        <div>
+          <div class="decision-h"><span class="red">六项评测</span> + 全量回归</div>
+          <div class="decision-p">召回覆盖、引用正确、配置口径一致、安全表述、不确定时拒答、响应时间。每次改提示词或切分方式前，先跑全量样本回归；再用 Coze / Dify 把说明文档批量转成问答初稿，人工只做复核。</div>
+        </div>
+        <div class="decision-impact"><strong>2 周 → 4 天</strong> 每次改动的验证周期</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">04 / 工作节奏</div>
+        <h2 class="section-h2">跟着车型节点<br>转起来的<span class="red">闭环</span><span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">9 MODELS · 4 OTA RELEASES</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-stage">
+        <div class="tl-num">01 · 计划与收集</div>
+        <div class="tl-name">倒排计划</div>
+        <div class="tl-when">2 款车型并行推进</div>
+        <ul class="tl-list">
+          <li>按上市和 OTA 节点倒排计划</li>
+          <li>对接座舱产品、车控、售后收资料</li>
+          <li>每周跟踪收集与入库进度</li>
+          <li>缺内容、可能延期，提前同步负责人</li>
+        </ul>
+      </div>
+      <div class="tl-stage">
+        <div class="tl-num">02 · 质检与入库</div>
+        <div class="tl-name">逐条质检</div>
+        <div class="tl-when">完整性 · 准确性 · 规范性</div>
+        <ul class="tl-list">
+          <li>制定入库规范</li>
+          <li>准确性对照配置表和实车核对</li>
+          <li>按功能结构切分后入库</li>
+          <li>每版输出更新清单</li>
+        </ul>
+      </div>
+      <div class="tl-stage active">
+        <div class="tl-num">03 · 运营与迭代</div>
+        <div class="tl-name">数据驱动</div>
+        <div class="tl-when">按真实提问量排优先级</div>
+        <ul class="tl-list">
+          <li>定期整理问答记录、未答出问题和用户反馈</li>
+          <li>按场景、车型统计高频问题与答错原因</li>
+          <li>改动前跑全量回归</li>
+          <li>补进下一版</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">05 / 结果</div>
+        <h2 class="section-h2">数字<span class="red">+</span><br>规范<span class="red">.</span></h2>
+      </div>
+      <div class="section-meta">OUTCOMES</div>
+    </div>
+    <div class="outcomes">
+      <div class="outcome hot">
+        <div class="outcome-num">90<small>%</small></div>
+        <div class="outcome-label">用车问答准确率</div>
+        <div class="outcome-note">从 32% 提升，评测驱动 3 版迭代</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">9<small> 款</small></div>
+        <div class="outcome-label">车型按节点交付</div>
+        <div class="outcome-note">覆盖 4 个 OTA 版本，治理后知识 2 万+ 条</div>
+      </div>
+      <div class="outcome">
+        <div class="outcome-num">2000<small> 条</small></div>
+        <div class="outcome-label">评测样本</div>
+        <div class="outcome-note">每次改动都拿它全量回归</div>
+      </div>
+    </div>
+    <div class="prose">
+      <p>除了数字，这个项目留下了两样能复用的东西：</p>
+      <p>—— <strong>《知识库入库与维护规范》</strong>：从完整性、准确性、规范性三方面逐条检查，每条知识有负责人、有适用版本；</p>
+      <p>—— <strong>2000 条评测样本 + 六项评测标准</strong>：改动不再靠感觉，先回归，再上线。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="section-num">06 / 答错归因</div>
+        <h2 class="section-h2">答错了，<br>先分清<span class="red">是哪一类</span></h2>
+      </div>
+      <div class="section-meta">ERROR ANALYSIS</div>
+    </div>
+    <div class="prose lead">
+      <p>我用 Excel 定期整理问答记录、没答出的问题和用户反馈，按场景、车型统计高频问题与答错原因，再按<strong>车主真实提问量</strong>排补充优先级。</p>
+    </div>
+    <div class="reflections">
+      <div class="reflection">
+        <div class="reflection-num">01</div>
+        <div class="reflection-text"><em>知识缺失</em> —— 知识库里本来就没有。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">02</div>
+        <div class="reflection-text"><em>内容过时</em> —— 有，但版本旧了，或者功能已经下线。</div>
+      </div>
+      <div class="reflection">
+        <div class="reflection-num">03</div>
+        <div class="reflection-text"><em>检索没找准</em> —— 有，也是新的，但没被找回来。</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="proj-nav-strip" aria-label="项目切换">
+  <a class="pn-side pn-prev" href="../agent/index.html" target="_top">
+    <span class="pn-dir">← 上一个项目</span>
+    <span class="pn-num">№.001</span>
+    <span class="pn-name">Amoo 个人助理 Agent</span>
+    <span class="pn-tag">Agent · 2025 — 2026 · 规划 / 记忆 / 工具</span>
+  </a>
+  <a class="pn-side pn-next" href="../sales/index.html" target="_top">
+    <span class="pn-dir">下一个项目 →</span>
+    <span class="pn-num">№.003</span>
+    <span class="pn-name">智能营销助手</span>
+    <span class="pn-tag">LLM + RAG · 2023 · 采纳率 +50%</span>
+  </a>
+</nav>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-inner">项目 №.002 · 智能座舱知识库 · RAG · 32% → 90% · 9 款车型 · 2 万+ 条知识 · 项目 №.002 · 智能座舱知识库 · RAG · 32% → 90% · 9 款车型 · 2 万+ 条知识 ·</div>
+</div>
+
+</body>
+</html>

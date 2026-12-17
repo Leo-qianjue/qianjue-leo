@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写作工作台 · 观点我来写，其余的活它陪我干</title>
+<meta name="description" content="千珏给自己做的写作工作台：找选题、查资料、搭大纲、挑毛病、配图、排版，一直到推进公众号草稿箱。它不替我编经历，我吐槽过的地方会记成规则，下一篇不再犯。">
+<meta property="og:title" content="写作工作台 · 一个陪我写作的工作台">
+<meta property="og:description" content="选题 → 资料 → 大纲 → 写作 → 体检 → 配图 → 推草稿箱。只在我自己的电脑上跑，越写越懂我的写法。">
+<meta name="theme-color" content="#0b0b0e">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0e'/%3E%3Cpath d='M32 10 46 30 32 54 18 30Z' fill='none' stroke='%23ff8a65' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M32 30v24' stroke='%23ff8a65' stroke-width='5'/%3E%3Ccircle cx='32' cy='30' r='4' fill='%23ff8a65'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0b0e;--bg2:#131318;--card:#17171d;--line:#26262f;--line2:#34343e;
+  --tx:#f3f2f0;--tx2:#aaa9b4;--tx3:#71707c;
+  --ac:#ff8a65;--ac2:#ffc3a8;--acbg:rgba(255,138,101,.10);
+  --me:#7cc4ff;--mebg:rgba(124,196,255,.10);--ok:#5fd39a;--warn:#ffcf5c;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.ac{color:var(--ac)}
+section{padding:110px 0;position:relative;scroll-margin-top:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--ac);font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--ac);border-radius:2px}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
+.lead{font-size:18px;color:var(--tx2);max-width:700px}
+.demo-note{display:inline-block;font-size:12px;color:var(--tx3);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,11,14,.72);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.back{display:grid;place-items:center;width:34px;height:34px;margin-right:-14px;border:1px solid var(--line2);border-radius:50%;color:var(--tx2);flex:none}
+.back:hover{border-color:var(--ac);color:var(--ac)}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:800;font-size:18px;letter-spacing:.02em}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--tx2)}
+nav .links a:hover{color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;font-size:14px;white-space:nowrap}
+.pill:hover{border-color:var(--ac);color:var(--ac)}
+
+/* 首屏 */
+.hero{padding:84px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-220px -200px auto auto;width:780px;height:780px;background:radial-gradient(closest-side,rgba(255,138,101,.15),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--acbg);border:1px solid rgba(255,138,101,.25);color:var(--ac2);font-size:13px;margin-bottom:26px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,211,154,.18)}
+h1{font-size:clamp(40px,5.6vw,64px);line-height:1.14;font-weight:900;letter-spacing:-.02em;margin-bottom:24px}
+h1 .ac{background:linear-gradient(100deg,var(--ac),var(--ac2) 60%,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:19px;color:var(--tx2);margin-bottom:34px;max-width:560px}
+.hero p.sub b{color:var(--tx);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;background:var(--ac);color:#1d0e08;font-weight:700;font-size:15px;transition:transform .15s,background .2s}
+.btn:hover{background:var(--ac2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--ac);color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:10px 34px;margin-top:44px;justify-content:start}
+.stats div b{display:block;font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.stats div span{font-size:13px;color:var(--tx3)}
+
+/* 首屏演示 */
+.demo{position:relative;background:linear-gradient(180deg,#18181f,#111116);border:1px solid var(--line2);border-radius:20px;box-shadow:0 40px 100px -40px rgba(0,0,0,.8);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--tx3)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3a3a44}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px}
+.bar em{margin-left:auto;font-style:normal;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.ask{margin:16px 16px 6px;display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;font-size:14px;transition:border-color .4s}
+.ask .ic{width:34px;height:34px;border-radius:9px;background:var(--acbg);display:grid;place-items:center;font-size:17px;flex:none}
+.ask small{display:block;color:var(--tx3);font-size:12px}
+.ask.in{border-style:solid;border-color:rgba(255,138,101,.45)}
+.ask .typed::after{content:"";display:inline-block;width:2px;height:1em;background:var(--ac);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.steps{list-style:none;padding:8px 16px 4px}
+.steps li{display:grid;grid-template-columns:26px 1fr auto auto;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;font-size:14px;color:var(--tx3);transition:all .35s}
+.steps li .n{font-size:15px;text-align:center;filter:grayscale(1);opacity:.55;transition:all .35s}
+.steps li small{display:block;font-size:12px;color:var(--tx3);line-height:1.4}
+.steps li .who{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--tx3)}
+.steps li.me .who{color:var(--me);border-color:rgba(124,196,255,.3)}
+.steps li .st{font-size:12px;min-width:56px;text-align:right}
+.steps li.run{background:var(--acbg);color:var(--tx)}
+.steps li.run .n{filter:none;opacity:1}
+.steps li.run .st{color:var(--ac)}
+.steps li.me.run{background:var(--mebg)}
+.steps li.me.run .st{color:var(--me)}
+.steps li.ok{color:var(--tx2)}
+.steps li.ok .n{filter:none;opacity:.9}
+.steps li.ok .st{color:var(--ok)}
+.out{display:flex;align-items:center;gap:14px;margin:8px 16px 14px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);opacity:.35;transition:all .5s}
+.out img{width:112px;border-radius:7px;filter:grayscale(1) brightness(.5);transition:filter .6s}
+.out b{display:block;font-size:13.5px;line-height:1.45}
+.out small{font-size:12px;color:var(--tx3)}
+.out.on{opacity:1;border-color:rgba(95,211,154,.4)}
+.out.on img{filter:none}
+.out.on small{color:var(--ok)}
+.log{border-top:1px solid var(--line);padding:11px 16px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx3);min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log b{color:var(--ac);font-weight:500}
+
+/* 一篇文章怎么走完 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:44px 0 22px}
+.tabs button{font:inherit;font-size:14px;cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--tx2);display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden;transition:all .25s}
+.tabs button i{font-style:normal;font:600 11px ui-monospace,Menlo,monospace;color:var(--tx3)}
+.tabs button:hover{color:var(--tx);border-color:var(--tx3)}
+.tabs button.on{background:var(--acbg);border-color:rgba(255,138,101,.5);color:var(--tx)}
+.tabs button.on i{color:var(--ac)}
+.tabs button .pg{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac)}
+.tabs button.on .pg{animation:pg var(--dur,7s) linear forwards}
+.flow.paused .tabs button.on .pg{animation-play-state:paused}
+@keyframes pg{to{width:100%}}
+.stage{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.stxt .no{font:700 13px ui-monospace,Menlo,monospace;color:var(--ac);letter-spacing:.12em;margin-bottom:12px}
+.stxt h3{font-size:clamp(24px,2.8vw,31px);line-height:1.35;margin-bottom:14px;font-weight:800}
+.stxt p{color:var(--tx2)}
+.who2{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.who2 span{font-size:13px;padding:6px 12px;border-radius:10px;border:1px solid var(--line)}
+.who2 .it{color:var(--ac2);background:var(--acbg);border-color:rgba(255,138,101,.25)}
+.who2 .me{color:#cfe8ff;background:var(--mebg);border-color:rgba(124,196,255,.3)}
+.vis{position:relative;background:linear-gradient(180deg,#18181f,#111116);border:1px solid var(--line2);border-radius:20px;padding:40px 24px 24px;min-height:480px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+.vis .dtag{position:absolute;top:12px;right:14px}
+.vis .cap{font-size:12.5px;color:var(--tx3);margin-bottom:10px}
+.pane{display:none}
+.pane.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 逐个出现 */
+.pane .pop{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+.pane .pop.show{opacity:1;transform:none}
+
+.qry{display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid rgba(255,138,101,.4);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.qry span{color:var(--tx3);font-size:12px;margin-left:auto}
+.mat{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:11px 14px;margin-bottom:10px;font-size:14px}
+.mat .k{flex:none;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);color:var(--tx2)}
+.mat small{display:block;color:var(--tx3);font-size:12px}
+.mat .ok{margin-left:auto;color:var(--ok);font-size:12px;flex:none}
+
+.ol{list-style:none;counter-reset:o}
+.ol li{counter-increment:o;display:flex;gap:12px;padding:8px 10px;border-radius:10px;font-size:14px;line-height:1.5;color:var(--tx2)}
+.ol li::before{content:counter(o,decimal-leading-zero);font:700 12px/1.9 ui-monospace,Menlo,monospace;color:var(--ac);flex:none}
+.ol li.show{background:rgba(255,255,255,.02)}
+
+.chat{display:flex;flex-direction:column;gap:12px}
+.bub{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.6}
+.bub.me{align-self:flex-end;background:var(--mebg);border:1px solid rgba(124,196,255,.3);color:#d6ecff;border-bottom-right-radius:4px}
+.prop{align-self:flex-start;max-width:92%;background:var(--card);border:1px solid var(--line2);border-radius:14px;border-bottom-left-radius:4px;padding:12px 14px;font-size:14px}
+.prop .lb{font-size:12px;color:var(--tx3);margin-bottom:6px}
+.prop del{display:block;color:#ff9a94;text-decoration:line-through;text-decoration-color:rgba(255,154,148,.6);margin-bottom:6px}
+.prop ins{display:block;text-decoration:none;color:var(--ok)}
+.prop .bt{display:flex;gap:8px;margin-top:12px}
+.prop .bt span{font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--line2);color:var(--tx2);transition:all .25s}
+.prop .bt .yes.tap{background:var(--ok);border-color:var(--ok);color:#0d1a12;font-weight:600}
+.applied{align-self:center;font-size:12.5px;color:var(--ok)}
+
+.rep{display:flex;flex-direction:column;gap:9px}
+.ck{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;font-size:14px}
+.ck i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+.ck.y i{background:rgba(95,211,154,.15);color:var(--ok)}
+.ck.w{border-color:rgba(255,207,92,.4)}
+.ck.w i{background:rgba(255,207,92,.15);color:var(--warn)}
+.ck small{display:block;color:var(--tx3);font-size:12px}
+.ck.w small{color:#ffe1a0}
+.rep .ft{font-size:12.5px;color:var(--tx3);margin-top:4px}
+
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.gal .pop{position:relative}
+.gal .pop.flag img{outline:2px solid var(--me);outline-offset:2px}
+.gal .pop .re{position:absolute;right:6px;top:6px;font-size:10.5px;padding:1px 7px;border-radius:6px;background:var(--me);color:#06121d;font-weight:700;opacity:0;transition:opacity .3s}
+.gal .pop.redo .re{opacity:1}
+.gnote{margin-top:14px;font-size:13.5px;line-height:1.6;background:var(--mebg);border:1px solid rgba(124,196,255,.3);color:#d6ecff;border-radius:10px;padding:10px 12px}
+
+.push{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center}
+.push img{border-radius:10px;border:1px solid var(--line)}
+.plist{list-style:none;display:flex;flex-direction:column;gap:7px}
+.plist li{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--tx3);padding:7px 12px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);transition:all .3s}
+.plist li em{font-style:normal;font-size:12.5px}
+.plist li.show{color:var(--tx)}
+.plist li.show em{color:var(--ok)}
+.done{margin-top:16px;padding:11px 14px;border-radius:12px;background:rgba(95,211,154,.1);border:1px solid rgba(95,211,154,.35);color:#c8f5dd;font-size:13.5px}
+
+/* 以前 / 现在 */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.col{border-radius:20px;padding:30px;border:1px solid var(--line2);background:var(--card)}
+.col h3{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.col h3 small{font-size:13px;color:var(--tx3);font-weight:400}
+.col.old ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.col.old li{color:var(--tx3);padding-left:22px;position:relative;font-size:15px}
+.col.old li::before{content:"";position:absolute;left:2px;top:.75em;width:10px;height:2px;background:var(--line2)}
+.col.new{background:linear-gradient(180deg,rgba(255,138,101,.07),rgba(255,138,101,.02));border-color:rgba(255,138,101,.3)}
+.col.new ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.col.new li{display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.col.new li .e{font-size:20px;flex:none}
+.col.new li b{display:block;font-size:15px}
+.col.new li span{font-size:13px;color:var(--tx2)}
+.col.new .rest{margin-top:16px;color:var(--ac2);font-size:14.5px;font-weight:600}
+
+/* 它在学我 */
+.loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:40px 0 46px}
+.loop span{font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--tx3);background:var(--bg2);transition:all .4s}
+.loop span.me{border-style:dashed}
+.loop span.lit{color:var(--tx);border-color:rgba(255,138,101,.55);background:var(--acbg)}
+.loop span.me.lit{border-color:rgba(124,196,255,.55);background:var(--mebg);color:#d6ecff}
+.loop b{color:var(--tx3);font-weight:400}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.qc{border:1px solid var(--line2);background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.qc .say{font-size:15px;line-height:1.65;color:#d6ecff;background:var(--mebg);border:1px solid rgba(124,196,255,.28);border-radius:14px;border-bottom-left-radius:4px;padding:12px 14px}
+.qc .say small{display:block;font-size:11.5px;color:var(--me);margin-bottom:4px}
+.qc .arr{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:8px}
+.qc .arr::before,.qc .arr::after{content:"";flex:1;height:1px;background:var(--line2)}
+.qc .rule{font-size:14.5px;line-height:1.65;color:var(--tx);border-left:2px solid var(--ac);padding-left:12px}
+.qc .rule small{display:block;font-size:11.5px;color:var(--ac);margin-bottom:4px}
+.split{margin-top:46px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;border:1px solid var(--line2);border-radius:18px;padding:26px 28px;background:var(--bg2)}
+.split .big b{display:block;font-size:46px;font-weight:900;line-height:1;color:var(--ac)}
+.split .big span{font-size:13px;color:var(--tx3)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.br{display:grid;grid-template-columns:150px 1fr 34px;gap:12px;align-items:center;font-size:13.5px;color:var(--tx2)}
+.br .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.br .tr i{display:block;height:100%;width:0;border-radius:5px;background:var(--ac);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.br.wx .tr i{background:#5fd39a}.br.pm .tr i{background:var(--me)}.br.im .tr i{background:#c79bff}
+.br em{font-style:normal;text-align:right;color:var(--tx)}
+.split p{grid-column:1/-1;font-size:13.5px;color:var(--tx3)}
+
+/* 边界 */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.bd{border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:22px 20px}
+.bd .e{font-size:22px;margin-bottom:10px}
+.bd b{display:block;font-size:16px;margin-bottom:6px}
+.bd p{font-size:14px;color:var(--tx2);line-height:1.65}
+
+/* 版本记录 */
+.tl{margin-top:46px;position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--ac),var(--line) 30%)}
+.ev{position:relative;padding-bottom:30px}
+.ev::before{content:"";position:absolute;left:-30px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.ev.new::before{border-color:var(--ac);background:var(--ac);box-shadow:0 0 0 5px var(--acbg)}
+.ev .d{font:600 13px ui-monospace,Menlo,monospace;color:var(--tx3);display:flex;gap:10px;align-items:center}
+.ev .d em{font:600 11px/1.6 -apple-system,sans-serif;font-style:normal;color:#1d0e08;background:var(--ac);border-radius:6px;padding:0 7px}
+.ev h4{font-size:18px;margin:4px 0 6px}
+.ev p{font-size:14.5px;color:var(--tx2);max-width:760px}
+
+/* 常见问题 */
+.faq{margin-top:40px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;list-style:none;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ac);font-weight:400;font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:10px;color:var(--tx2);font-size:15px}
+
+/* 读文章 */
+.read{padding-bottom:120px}
+.rd{display:grid;grid-template-columns:1.1fr .9fr;gap:0;border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:var(--card);margin-top:40px;transition:border-color .3s,transform .3s}
+.rd:hover{border-color:rgba(255,138,101,.5);transform:translateY(-2px)}
+.rd img{width:100%;height:100%;object-fit:cover}
+.rd .rt{padding:34px 34px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rd .rt small{font-size:13px;color:var(--ac)}
+.rd .rt b{font-size:22px;line-height:1.45}
+.rd .rt p{font-size:14.5px;color:var(--tx2)}
+.rd .rt .go{margin-top:6px;font-size:14px;color:var(--ac2);font-weight:600}
+.acct{margin-top:22px;font-size:14.5px;color:var(--tx3);text-align:center}
+.acct b{color:var(--tx);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:34px 0 44px;font-size:14px;color:var(--tx3)}
+footer .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+footer .by b{color:var(--tx)}
+footer .fl{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+footer a:hover{color:var(--ac)}
+
+/* 响应式 */
+@media (max-width:980px){
+  .hero .wrap,.stage{grid-template-columns:1fr;gap:40px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr}
+  .rd{grid-template-columns:1fr}
+  nav .links{display:none}
+  nav .pill{margin-left:auto}
+}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .stats{grid-template-columns:repeat(2,auto)}
+  .vs{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .br{grid-template-columns:110px 1fr 28px}
+  .push{grid-template-columns:1fr}
+  .steps li{grid-template-columns:24px 1fr auto}
+  .steps li .who{display:none}
+  nav .pill{display:none}
+  .vis{min-height:0}
+  .qry span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="../../index.html#work" target="_top" aria-label="返回作品" title="返回作品"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17171d"/><path d="M32 10 46 30 32 54 18 30Z" fill="none" stroke="#ff8a65" stroke-width="5" stroke-linejoin="round"/><path d="M32 30v24" stroke="#ff8a65" stroke-width="5"/><circle cx="32" cy="30" r="4" fill="#ff8a65"/></svg>
+      写作工作台
+    </a>
+    <div class="links">
+      <a href="#flow">怎么写一篇</a>
+      <a href="#learn">它在学我</a>
+      <a href="#rules">边界</a>
+      <a href="#log">版本记录</a>
+    </div>
+    <a class="pill" href="#read">读读写出来的文章</a>
+  </div>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag"><i></i>自用 · 只在我自己的电脑上跑</div>
+      <h1>观点我来写，<br><span class="ac">其余的活它陪我干</span></h1>
+      <p class="sub">这是我给自己做的写作工作台。<b>找选题、查资料、搭大纲、挑毛病、配图、排版</b>，最后推进公众号草稿箱，一篇文章在这里从头走到尾。它不替我编经历；我吐槽过的地方，它会记下来，下一篇不再犯。</p>
+      <div class="cta">
+        <a class="btn" href="#flow">看它怎么陪我写一篇</a>
+        <a class="btn ghost" href="#read">读读写出来的文章</a>
+      </div>
+      <div class="stats">
+        <div><b>30</b><span>个信息源</span></div>
+        <div><b>35</b><span>条我点过头的规则</span></div>
+        <div><b>24</b><span>套公众号排版</span></div>
+        <div><b>11.29</b><span>2026 年开工</span></div>
+      </div>
+    </div>
+
+    <div class="demo" id="hero-demo" aria-label="工作台演示">
+      <div class="bar"><i></i><i></i><i></i><span>写作工作台</span><em>演示</em></div>
+      <div class="ask" id="h-ask">
+        <div class="ic">✍️</div>
+        <div><small>这篇想写什么</small><span class="typed" id="h-typed"></span></div>
+      </div>
+      <ul class="steps" id="h-steps">
+        <li data-s="它"><span class="n">📰</span><div>找选题<small>从 30 个信息源里聚出热点</small></div><span class="who">它</span><span class="st">等待</span></li>
+        <li data-s="它"><span class="n">🔎</span><div>查资料<small>全网检索，抓正文挂进文章</small></div><span class="who">它</span><span class="st">等待</span></li>
+        <li class="me"><span class="n">🧭</span><div>定大纲<small>每节标题写成一句结论</small></div><span class="who">我</span><span class="st">等待</span></li>
+        <li class="me"><span class="n">✍️</span><div>写正文<small>观点和经历只能我来写</small></div><span class="who">我</span><span class="st">等待</span></li>
+        <li><span class="n">🩺</span><div>体检<small>按我点过头的规则逐条对</small></div><span class="who">它</span><span class="st">等待</span></li>
+        <li><span class="n">🎨</span><div>配图<small>出一版，我提意见再改</small></div><span class="who">它</span><span class="st">等待</span></li>
+        <li class="me"><span class="n">📮</span><div>推草稿箱<small>标题、封面、摘要自动填好</small></div><span class="who">我</span><span class="st">等待</span></li>
+      </ul>
+      <div class="out" id="h-out">
+        <img src="img/fig-00-cover-wechat.jpg" alt="《企业级 RAG》封面：几块磨砂玻璃把杂乱的彩色光线理成整齐的三条">
+        <div><b>企业级 RAG 全链路决策指南</b><small id="h-outs">还没开始</small></div>
+      </div>
+      <div class="log" id="h-log">› 等你说想写什么…</div>
+    </div>
+  </div>
+</header>
+
+<!-- 一篇文章怎么走完 -->
+<section id="flow" class="flow">
+  <div class="wrap">
+    <div class="eyebrow">怎么写一篇</div>
+    <h2>一篇文章，它陪我走完六步</h2>
+    <p class="lead">拿我写过的一篇《企业级 RAG 全链路决策指南》来走一遍。标题、大纲和配图是那篇的原样，对话和体检内容是示意。<span class="ac">橙色</span>是它干的活，<span style="color:var(--me)">蓝色</span>是我拍板的地方。</p>
+
+    <div class="tabs" id="f-tabs" role="tablist">
+      <button class="on" data-i="0" role="tab"><i>01</i>查资料<span class="pg"></span></button>
+      <button data-i="1" role="tab"><i>02</i>搭大纲<span class="pg"></span></button>
+      <button data-i="2" role="tab"><i>03</i>写作<span class="pg"></span></button>
+      <button data-i="3" role="tab"><i>04</i>体检<span class="pg"></span></button>
+      <button data-i="4" role="tab"><i>05</i>配图<span class="pg"></span></button>
+      <button data-i="5" role="tab"><i>06</i>推草稿箱<span class="pg"></span></button>
+    </div>
+
+    <div class="stage">
+      <div class="stxt" id="f-txt"></div>
+      <div class="vis" id="f-vis">
+        <span class="dtag demo-note">演示</span>
+
+        <div class="pane on" data-p="0">
+          <div class="cap">新建文章</div>
+          <div class="qry">🔎 企业级 RAG 怎么做<span>检索本地信源 + 全网</span></div>
+          <div class="mat pop"><span class="k">官方</span><div>Anthropic 工程报告<small>2024 年 9 月 · 检索失败率怎么降下来</small></div><span class="ok">已抓正文</span></div>
+          <div class="mat pop"><span class="k">论文</span><div>LinkedIn 客服知识库实测<small>SIGIR 2024 · 工单解决耗时对比</small></div><span class="ok">已抓正文</span></div>
+          <div class="mat pop"><span class="k">新闻</span><div>海外报道和社区讨论<small>英文资料直接给中文标题和摘要</small></div><span class="ok">已挂进资料</span></div>
+          <div class="mat pop"><span class="k">我的</span><div>我自己丢进来的笔记和文件<small>和网上的资料放在一起，写的时候随手翻</small></div><span class="ok">已挂进资料</span></div>
+        </div>
+
+        <div class="pane" data-p="1">
+          <div class="cap">大纲 · 8 节，每节标题是一句结论</div>
+          <ol class="ol">
+            <li class="pop">微调追不上变化，长窗口撑不住规模：RAG 六年走过四代</li>
+            <li class="pop">别把公司文件全倒进一个大抽屉：先认清 5 类知识库</li>
+            <li class="pop">垃圾进必然垃圾出：扫描件、双栏和跨页表格怎么救</li>
+            <li class="pop">切块不是按字数一刀切：不同文档要用不同刀法</li>
+            <li class="pop">选向量模型别只盯排行榜：看懂 5 个硬指标</li>
+            <li class="pop">检索方式和召回方式别混为一谈</li>
+            <li class="pop">重排模型是把双刃剑：什么时候必须上</li>
+            <li class="pop">搭完上线才是坑的开始：7 类真实问题逐个给解法</li>
+          </ol>
+        </div>
+
+        <div class="pane" data-p="2">
+          <div class="cap">右边的助手 · 只聊天、只提方案</div>
+          <div class="chat">
+            <div class="bub me pop">第 4 节这句太像说明书了，帮我改得像说人话</div>
+            <div class="prop pop">
+              <div class="lb">修改方案</div>
+              <del>通过语义切块策略实现更高质量的召回效果</del>
+              <ins>按意思切，别按字数切，要找的那段才捞得上来</ins>
+              <div class="bt"><span class="yes">应用到正文</span><span>不要</span></div>
+            </div>
+            <div class="applied pop">✓ 已改进正文 · 不满意可以在记录里撤回</div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="3">
+          <div class="cap">体检报告 · 按我点过头的规则逐条核对</div>
+          <div class="rep">
+            <div class="ck y pop"><i>✓</i><div>开头先给具体场景，不写「在这个时代」</div></div>
+            <div class="ck y pop"><i>✓</i><div>数字交代口径：谁统计的、截至什么时候</div></div>
+            <div class="ck w pop"><i>!</i><div>一段最多加粗一处<small>第 3 节有一段加粗了两处，点一下出修改方案</small></div></div>
+            <div class="ck y pop"><i>✓</i><div>不称呼读者「小白」「新手」</div></div>
+            <div class="ck w pop"><i>!</i><div>句子短，一句只讲一件事<small>第 6 节有两句长定语句</small></div></div>
+            <div class="ft pop">只提醒，不拦着发。改不改，我说了算。</div>
+          </div>
+        </div>
+
+        <div class="pane" data-p="4">
+          <div class="cap">配图 · 第 1 轮，它自己定画风出图</div>
+          <div class="gal">
+            <div class="pop"><img src="img/fig-01-four-generations.jpg" alt="RAG 四代演进的示意图" loading="lazy"><span class="re">第 2 轮</span></div>
+            <div class="pop"><img src="img/fig-02-four-lines-split.jpg" alt="知识库按四条线拆分的示意图" loading="lazy"><span class="re">第 2 轮</span></div>
+            <div class="pop"><img src="img/fig-03-chunking-metaphor.jpg" alt="切块方法对比的抽象插画" loading="lazy"><span class="re">第 2 轮</span></div>
+            <div class="pop"><img src="img/fig-04-rag-benchmarks.jpg" alt="两项公开实测的柱状对比图" loading="lazy"><span class="re">第 2 轮</span></div>
+            <div class="pop"><img src="img/fig-05-retrieval-rerank.jpg" alt="检索与重排的抽象插画" loading="lazy"><span class="re">第 2 轮</span></div>
+            <div class="pop"><img src="img/fig-06-what-lasts.jpg" alt="收尾对比图" loading="lazy"><span class="re">第 2 轮</span></div>
+          </div>
+          <div class="gnote pop">我：第 4 张右下角的字会被公众号水印挡住，挪一下。<br><span style="color:var(--tx3)">它：好，第 2 轮只改这一张，其他满意的不动。</span></div>
+        </div>
+
+        <div class="pane" data-p="5">
+          <div class="cap">发布 · 推进公众号草稿箱</div>
+          <div class="push">
+            <img class="pop" src="img/fig-00-cover-wechat.jpg" alt="《企业级 RAG》封面" loading="lazy">
+            <ul class="plist">
+              <li>标题<em>已填 ✓</em></li>
+              <li>作者<em>已填 ✓</em></li>
+              <li>摘要<em>取导读那句 ✓</em></li>
+              <li>封面<em>单独上传 ✓</em></li>
+              <li>正文配图<em>6 / 6 ✓</em></li>
+              <li>排版<em>24 套里挑好的一套 ✓</em></li>
+            </ul>
+          </div>
+          <div class="done pop">已存进草稿箱。只存不发，我在后台预览一遍再自己点发表。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 以前 / 现在 -->
+<section id="gain" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015) 30%,transparent)">
+  <div class="wrap">
+    <div class="eyebrow">省下了什么</div>
+    <h2>以前一篇稿子的杂活，现在我只管这几件</h2>
+    <p class="lead">一篇长文里，真正要我动脑子的是观点和取舍。其余那些费时间又不出彩的活，都交给它。</p>
+    <div class="vs">
+      <div class="col old">
+        <h3>以前 <small>我自己来</small></h3>
+        <ul>
+          <li>每天刷十几个网站找选题</li>
+          <li>海外新闻一篇篇翻成中文</li>
+          <li>资料散在浏览器标签和笔记里</li>
+          <li>写完自己一句句挑毛病，总有漏的</li>
+          <li>找图、做图、给图配说明</li>
+          <li>算数据画柱状图，生怕比例画错</li>
+          <li>调公众号排版，换一套样式重来一遍</li>
+          <li>图片一张张传进公众号后台</li>
+          <li>同样的毛病，下一篇又犯</li>
+        </ul>
+      </div>
+      <div class="col new">
+        <h3>现在 <small>我只做这几件</small></h3>
+        <ul>
+          <li><span class="e">🧭</span><div><b>定方向</b><span>说一句想写什么，资料它去找</span></div></li>
+          <li><span class="e">✍️</span><div><b>写观点和经历</b><span>这部分只能我来，它不替我编</span></div></li>
+          <li><span class="e">👀</span><div><b>点头或拒绝</b><span>改稿方案、体检提醒、新规则，都等我拍板</span></div></li>
+          <li><span class="e">🎨</span><div><b>对配图说两句</b><span>用大白话提意见，它下一轮改</span></div></li>
+          <li><span class="e">📮</span><div><b>点推草稿箱</b><span>发不发、什么时候发，还是我在后台点</span></div></li>
+        </ul>
+        <div class="rest">其余的，它陪我干完 ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 它在学我 -->
+<section id="learn">
+  <div class="wrap">
+    <div class="eyebrow">它在学我</div>
+    <h2>我吐槽过的，下一篇它就不再犯</h2>
+    <p class="lead">写稿时我随口一句不满，它先打个标记。复盘时，它把这些标记整理成一条条规则，我点头才生效。公众号和人人都是产品经理分开记，一个平台的规矩不会串到另一个平台。</p>
+
+    <div class="loop" id="l-loop">
+      <span class="me">我随口吐槽</span><b>→</b>
+      <span>它打个标记</span><b>→</b>
+      <span>复盘时整理成规则</span><b>→</b>
+      <span class="me">我点头</span><b>→</b>
+      <span>下一篇照着写</span>
+    </div>
+
+    <div class="quotes">
+      <div class="qc">
+        <div class="say"><small>我说的原话</small>我说了多少次，图片后面不要再写图源什么什么东西了</div>
+        <div class="arr">变成规则</div>
+        <div class="rule"><small>配图规则</small>图注只描述画面。出处只记在配图清单里，不写进正文。</div>
+      </div>
+      <div class="qc">
+        <div class="say"><small>我说的原话</small>文章里面不要直接说人家是小白啊，这样很侮辱人</div>
+        <div class="arr">变成规则</div>
+        <div class="rule"><small>写作规则</small>正文不称呼读者「小白」「新手」「菜鸟」，用平等的同行视角写。</div>
+      </div>
+      <div class="qc">
+        <div class="say"><small>我说的原话</small>这图片跟右下角的公众号 logo 给重叠了那些文字</div>
+        <div class="arr">变成规则</div>
+        <div class="rule"><small>配图规则</small>配图右下角留空，不放字和主体，给公众号水印让位。</div>
+      </div>
+    </div>
+
+    <div class="split" id="l-split">
+      <div class="big"><b>35</b><span>条我点过头的规则</span></div>
+      <div class="bars">
+        <div class="br"><span>各平台通用</span><div class="tr"><i data-w="24"></i></div><em>24</em></div>
+        <div class="br pm"><span>人人都是产品经理</span><div class="tr"><i data-w="7"></i></div><em>7</em></div>
+        <div class="br wx"><span>公众号</span><div class="tr"><i data-w="2"></i></div><em>2</em></div>
+        <div class="br im"><span>配图口味</span><div class="tr"><i data-w="2"></i></div><em>2</em></div>
+      </div>
+      <p>还有它提出来、被我拒掉的 3 条，不算数。规则只会在我点头后变多。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 边界 -->
+<section id="rules" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.015) 30%,transparent)">
+  <div class="wrap">
+    <div class="eyebrow">放心交给它</div>
+    <h2>能干很多活，但有边界</h2>
+    <p class="lead">这些是写在它最前面的规矩。换哪个 AI 来干活，都得守。</p>
+    <div class="grid4">
+      <div class="bd"><div class="e">✋</div><b>改稿只给方案</b><p>它只给出「原文 → 改为」，我点了才落到正文，改错了能撤回。</p></div>
+      <div class="bd"><div class="e">🙅</div><b>不替我编经历</b><p>我没给它的亲身经历和感受，它一句都不写，不编「我用下来最深的感受是」。</p></div>
+      <div class="bd"><div class="e">🧾</div><b>先分清谁说的</b><p>官方说的、别人转述的、我自己的判断，分开写。数字要交代谁统计、截至哪天。</p></div>
+      <div class="bd"><div class="e">🔒</div><b>配图时正文不动</b><p>配图这一步里正文锁住，不会边配图边悄悄改字。</p></div>
+      <div class="bd"><div class="e">🩺</div><b>体检只提醒</b><p>挑出来的毛病列成报告，不拦着我发。改不改由我定。</p></div>
+      <div class="bd"><div class="e">📮</div><b>只进草稿箱</b><p>推送只存进公众号草稿箱，不会直接发出去。发不发我自己点。</p></div>
+      <div class="bd"><div class="e">📱</div><b>登录我自己扫</b><p>公众号后台要扫码的地方，它停下来等我，不碰账号密码。</p></div>
+      <div class="bd"><div class="e">💻</div><b>都在我电脑上</b><p>稿子、资料、规则都存在我自己的电脑上，只给我一个人用。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 版本记录 -->
+<section id="log">
+  <div class="wrap">
+    <div class="eyebrow">版本记录</div>
+    <h2>它一直在长</h2>
+    <p class="lead">每次写完一篇用着不顺手，我就记下来，改一轮。</p>
+    <div class="tl">
+      <div class="ev new"><div class="d">2026-12-15<em>最新</em></div><h4>推草稿箱时标题自动填好</h4><p>公众号后台换了新的标题框，推送跟着改：点进看得见的标题框输入，填完自己核对一遍，对不上就提醒我手动补。</p></div>
+      <div class="ev"><div class="d">2026-12-12</div><h4>封面和摘要自动配好，存下一套新画风</h4><p>推草稿箱时自动挑封面、取导读当摘要，正文开头不再重复标题和封面。新存「苹果毛玻璃 · 抽象彩光」画风；配图右下角给公众号水印留空。删掉图床，只留我真正用的功能。</p></div>
+      <div class="ev"><div class="d">2026-12-10</div><h4>正文直接看效果，多了一种「图文实测」写法</h4><p>编辑器不再露出 # 和 * 号，在公众号样式里直接改字、改图。新增「图文实测」写法，能截取视频做成动图。</p></div>
+      <div class="ev"><div class="d">2026-12-09</div><h4>24 套排版，一键推进草稿箱</h4><p>公众号排版重做成 24 套，按文章题材帮我挑一套，避开最近用过的。不用图床，配图逐张传进公众号草稿箱。文末署名可开可关。</p></div>
+      <div class="ev"><div class="d">2026-12-08</div><h4>从「替我写」改成「陪我写」</h4><p>右边的助手改成有来有回的对话，只出修改方案，我点了才改。体检做成单独的报告页。配图交给配图助手，出一版、我提意见、再改一版。海外选题直接看中文。写作规则按平台分开记。</p></div>
+      <div class="ev"><div class="d">2026-12-01</div><h4>推倒重写第二版</h4><p>本地资料、写作技能、排版主题、配图都接进来，一篇文章能在一个地方走完。</p></div>
+      <div class="ev"><div class="d">2026-11-30</div><h4>学会从我的改稿里找规律</h4><p>加入读者体检。从我改过的地方提炼写作规则，我审核通过才生效。</p></div>
+      <div class="ev"><div class="d">2026-11-29</div><h4>第一版</h4><p>采集海外资讯、把同一件事的报道聚成选题。初稿边写边看，每次改稿都留底，随时能恢复。</p></div>
+    </div>
+
+    <div class="faq">
+      <details><summary>我也想用，能给我一份吗？</summary><p>目前不行。它是照着我一个人的写法和习惯做的，没考虑别人怎么用，所以只在我自己的电脑上跑，没有开源。</p></details>
+      <details><summary>那你的文章是 AI 写的吗？</summary><p>它能帮我起个初稿，但观点、取舍和亲身经历只能我来写，它被要求不许替我编。查资料、挑毛病、配图、排版这些活是它干的。最后发不发，是我在公众号后台自己点。</p></details>
+      <details><summary>为什么不直接用现成的 AI 写作工具？</summary><p>现成的工具记不住我讨厌什么。在这里我吐槽一次，它会变成一条规则，下一篇就照着写，越用越接近我自己的写法。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 读文章 -->
+<section id="read" class="read">
+  <div class="wrap">
+    <div class="eyebrow">写出来的文章</div>
+    <h2>读读它陪我写出来的</h2>
+    <a class="rd" href="https://mp.weixin.qq.com/s/hVofzHfiypM1SjQdWgcLmA" target="_blank" rel="noopener">
+      <img src="img/fig-00-cover-wechat.jpg" alt="《企业级 RAG》封面" loading="lazy">
+      <div class="rt">
+        <small>公众号 · AI 技术名词系列</small>
+        <b>把公司文档一股脑塞进知识库，AI 只会更自信地胡说：企业级 RAG 全链路决策指南</b>
+        <p>从知识库怎么分、文档怎么清洗切块，到检索、重排，再到上线后最常撞上的 7 类问题，写给想把知识库做扎实的产品经理。</p>
+        <span class="go">去公众号读全文 →</span>
+      </div>
+    </a>
+    <p class="acct">更多文章在公众号 <b>AI产品Leo</b> · 带你了解每一次 AI 事件</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="by">由 <b>千珏</b> 打造 · 自用，没有开源</div>
+    <div class="fl">
+      <a href="#top">回到顶部</a>
+      <a href="../../index.html#work" target="_top">返回 Leo 个站</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wait = function(ms){ return new Promise(function(r){ setTimeout(r, reduce ? Math.min(ms, 60) : ms); }); };
+
+  /* ---------- 首屏演示 ---------- */
+  var heroBox = document.getElementById('hero-demo');
+  var ask = document.getElementById('h-ask'), typed = document.getElementById('h-typed');
+  var lis = [].slice.call(document.querySelectorAll('#h-steps li'));
+  var out = document.getElementById('h-out'), outs = document.getElementById('h-outs');
+  var log = document.getElementById('h-log');
+  var logs = [
+    ['它', '从 30 个信息源里翻到一串 RAG 相关的报道'],
+    ['它', '抓好官方报告和论文的正文，挂进这篇的资料'],
+    ['我', '把 8 节标题都改成一句结论'],
+    ['我', '写观点、写我自己踩过的坑'],
+    ['它', '体检：2 处要改，其余都过了'],
+    ['它', '配好 7 张图，我说了一句，它改了 1 张'],
+    ['我', '点推草稿箱，标题、封面、摘要都填好了']
+  ];
+  var heroVisible = true;
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ heroVisible = es[0].isIntersecting; }).observe(heroBox);
+  }
+  async function untilVisible(){ while(!heroVisible) await wait(400); }
+  async function heroLoop(){
+    var text = '企业级 RAG 怎么做扎实';
+    while(true){
+      typed.textContent = ''; ask.classList.remove('in');
+      lis.forEach(function(li){ li.className = li.className.replace(/\b(run|ok)\b/g,'').trim(); li.querySelector('.st').textContent = '等待'; });
+      out.classList.remove('on'); outs.textContent = '还没开始';
+      log.textContent = '› 等你说想写什么…';
+      await wait(700); await untilVisible();
+      for (var c = 1; c <= text.length; c++){ typed.textContent = text.slice(0, c); await wait(90); }
+      ask.classList.add('in'); await wait(500);
+      for (var i = 0; i < lis.length; i++){
+        await untilVisible();
+        var li = lis[i], me = li.classList.contains('me');
+        li.classList.add('run');
+        li.querySelector('.st').textContent = me ? '我来' : '进行中…';
+        log.innerHTML = '› <b>' + logs[i][0] + '</b>　' + logs[i][1];
+        await wait(me ? 1500 : 1250);
+        li.classList.remove('run'); li.classList.add('ok');
+        li.querySelector('.st').textContent = '完成';
+      }
+      out.classList.add('on'); outs.textContent = '已存进公众号草稿箱 · 不会直接发出去';
+      log.innerHTML = '› <b>完成</b>　等我在后台预览一遍，再自己点发表';
+      await wait(5200);
+    }
+  }
+  heroLoop();
+
+  /* ---------- 六步演示 ---------- */
+  var flow = document.querySelector('.flow');
+  var tabs = [].slice.call(document.querySelectorAll('#f-tabs button'));
+  var panes = [].slice.call(document.querySelectorAll('#f-vis .pane'));
+  var txt = document.getElementById('f-txt');
+  var copy = [
+    {h:'说一句想写什么，资料它去找', p:'新建文章时输入一个方向，它先翻我订阅的信源，再上网找新闻、官方文档和论文，把正文抓下来挂进这篇的资料里。英文资料直接给中文标题和摘要，原文链接留着备查。', it:'检索、抓正文、翻译', me:'说一句方向'},
+    {h:'大纲我来定，标题要是一句结论', p:'它可以先搭个架子，但每一节讲什么、先讲什么，是我定的。规则要求每节标题都写成一句完整的结论，读者只看目录就知道全文讲了什么。', it:'先搭个架子', me:'定结构、改标题'},
+    {h:'它只提方案，我点了才改', p:'右边的助手默认只聊天，不动正文。我说哪里不对，它给出「原文 → 改为」，我点「应用到正文」才算数。我拒掉的理由它也会记下来，复盘时用。', it:'出修改方案', me:'点应用或拒绝'},
+    {h:'写完拿我自己的规则体检', p:'体检是一页单独的报告：左边正文高亮出问题的地方，右边按我点过头的规则逐条核对。挑出的毛病点一下就出修改方案，但不拦着我发。', it:'逐条核对、标出问题', me:'决定改不改'},
+    {h:'配图出一版，我用大白话提意见', p:'配图助手读完全文，自己定画风先出第一版。有数字的图用程序按比例画，概念用插画。我看图说一句哪里不行，下一轮只改那一张，满意的不动。配图期间正文锁住。', it:'定画风、出图、改图', me:'看图提意见'},
+    {h:'点一下，进公众号草稿箱', p:'选好排版，点「推草稿箱」：标题、作者、摘要、封面自动填，配图逐张传上去，不用图床。只存进草稿箱，发不发、什么时候发，我在后台自己点。', it:'填表、传图', me:'扫码、预览、发表'}
+  ];
+  var cur = 0, timer = null, paused = false, inView = false, runId = 0;
+  var DUR = 7200;
+  function render(i){
+    cur = i; runId++;
+    var my = runId;
+    tabs.forEach(function(t, k){ t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); });
+    flow.style.setProperty('--dur', DUR + 'ms');
+    // 重启进度条
+    tabs[i].querySelector('.pg').style.animation = 'none'; void tabs[i].offsetWidth; tabs[i].querySelector('.pg').style.animation = '';
+    var c = copy[i];
+    txt.innerHTML = '<div class="no">0' + (i+1) + ' / 06</div><h3>' + c.h + '</h3><p>' + c.p + '</p>' +
+      '<div class="who2"><span class="it">它：' + c.it + '</span><span class="me">我：' + c.me + '</span></div>';
+    panes.forEach(function(p, k){ p.classList.toggle('on', k === i); });
+    var pane = panes[i];
+    var pops = [].slice.call(pane.querySelectorAll('.pop'));
+    pops.forEach(function(el){ el.classList.remove('show','flag','redo'); });
+    pane.querySelectorAll('.tap').forEach(function(el){ el.classList.remove('tap'); });
+    pane.querySelectorAll('.plist li').forEach(function(el){ el.classList.remove('show'); });
+    (async function(){
+      await wait(250);
+      for (var k = 0; k < pops.length; k++){
+        if (my !== runId) return;
+        var el = pops[k];
+        if (i === 2 && el.classList.contains('applied')){ pane.querySelector('.yes').classList.add('tap'); await wait(500); }
+        if (i === 4 && el.classList.contains('gnote')){ await wait(300); pane.querySelectorAll('.gal .pop')[3].classList.add('flag'); }
+        el.classList.add('show');
+        await wait(i === 1 ? 380 : i === 4 ? 260 : 620);
+      }
+      if (i === 4 && my === runId){ await wait(900); if (my === runId) pane.querySelectorAll('.gal .pop')[3].classList.add('redo'); }
+      if (i === 5){
+        var items = pane.querySelectorAll('.plist li');
+        for (var j = 0; j < items.length; j++){ if (my !== runId) return; items[j].classList.add('show'); await wait(330); }
+      }
+    })();
+    schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if (paused || !inView || reduce) return;
+    timer = setTimeout(function(){ render((cur + 1) % tabs.length); }, DUR);
+  }
+  tabs.forEach(function(t, k){ t.addEventListener('click', function(){ render(k); }); });
+  var vis = document.getElementById('f-vis');
+  [vis, txt].forEach(function(el){
+    el.addEventListener('mouseenter', function(){ paused = true; flow.classList.add('paused'); clearTimeout(timer); });
+    el.addEventListener('mouseleave', function(){ paused = false; flow.classList.remove('paused'); render(cur); });
+  });
+  render(0);
+  if ('IntersectionObserver' in window){
+    var started = false;
+    new IntersectionObserver(function(es){
+      inView = es[0].isIntersecting;
+      if (inView && !started){ started = true; render(cur); }
+      else if (inView) schedule(); else clearTimeout(timer);
+    }, {threshold:.3}).observe(vis);
+  } else { inView = true; schedule(); }
+
+  /* ---------- 它在学我：流程点亮 + 条形 ---------- */
+  var loopEls = [].slice.call(document.querySelectorAll('#l-loop span'));
+  var bars = [].slice.call(document.querySelectorAll('#l-split .tr i'));
+  function lightLoop(){
+    (async function(){
+      while(true){
+        for (var k = 0; k < loopEls.length; k++){ loopEls[k].classList.add('lit'); await wait(700); }
+        await wait(2200);
+        loopEls.forEach(function(e){ e.classList.remove('lit'); });
+        await wait(500);
+        if (reduce) { loopEls.forEach(function(e){ e.classList.add('lit'); }); return; }
+      }
+    })();
+  }
+  function growBars(){ bars.forEach(function(b){ b.style.width = (b.dataset.w / 24 * 100) + '%'; }); }
+  if ('IntersectionObserver' in window){
+    var lo = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ lightLoop(); lo.disconnect(); } }, {threshold:.6});
+    lo.observe(document.getElementById('l-loop'));
+    var bo = new IntersectionObserver(function(es){ if (es[0].isIntersecting){ growBars(); bo.disconnect(); } }, {threshold:.4});
+    bo.observe(document.getElementById('l-split'));
+  } else { lightLoop(); growBars(); }
+})();
+</script>
+</body>
+</html>

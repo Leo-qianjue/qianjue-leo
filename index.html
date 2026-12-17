@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05060a">
+<meta name="robots" content="noindex">
+<title>耀霖 Leo · AI 产品经理</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0C17.8 12.6 19.4 14.2 32 16 19.4 17.8 17.8 19.4 16 32 14.2 19.4 12.6 17.8 0 16 12.6 14.2 14.2 12.6 16 0" fill="currentColor" stroke="none"/></symbol>
+</svg>
+<header>
+  <a href="#top" class="logo" aria-label="LEO 首页"><svg viewBox="0 0 80 26" aria-hidden="true"><path d="M5.2 1H11L7 20h13l-1.1 5H0ZM27 1h21l-1 5H31.6l-1 4.6h13.6l-1.1 4.8H29.6l-1 4.6H44l-1 5H22z"/><path fill-rule="evenodd" d="M62 .5c16.3 0 13.3 25-3.8 25C42 25.5 45 .5 62 .5Zm-.3 5C52 5.5 50 20.4 58.8 20.4c9.5 0 11.6-14.9 2.9-14.9Z"/></svg></a>
+  <nav id="nav" aria-label="主导航"><a href="#projects">项目</a><a href="#work">作品</a><a href="#notes">文章</a><a href="#about">关于</a></nav>
+  <div class="nav-right"><a class="outline" href="#contact">联系我 <svg><use href="#diagonal"/></svg></a><button id="menu" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<main>
+  <section class="intro" aria-label="自我介绍">
+    <div class="hero">
+      <div class="universe"><canvas aria-hidden="true" id="particles"></canvas></div>
+      <div class="intro-copy">
+        <div class="eyebrow"><i></i>AI 产品经理 <span>/</span> 独立创作者</div>
+        <h1>耀霖 <em>Leo</em></h1>
+        <h2>把想法，做成产品。</h2>
+        <p>关注 AI、创作工具与人与技术的交互。</p>
+        <div class="actions"><a class="solid" href="#work">查看作品 <svg class="down"><use href="#arrow"/></svg></a><a class="plain" href="#about">关于我 <svg><use href="#diagonal"/></svg></a></div>
+      </div>
+      <div class="idea"><p class="label">Perspective</p><h2>世界不是非黑即白，<br>思考不止一个角度。</h2><p>急着下判断很容易，难的是在「对」与「错」之间<br>多停一会儿，看清事情原本的纹理。</p></div>
+      <div class="footbar">
+        <a href="#principle" class="scroll"><span></span>向下探索</a>
+      </div>
+    </div>
+    <div id="principle"></div>
+  </section>
+  <section class="block" id="projects">
+    <div class="heading"><h2>项目</h2><em>Projects</em></div>
+    <div class="projects">
+      <a class="project" href="cases/agent/index.html">
+        <div class="project-top"><span class="label">AI Agent</span><em>01</em></div>
+        <h3>Amoo 个人助理 Agent</h3>
+        <p>手机上的系统级助理，打通规划、记忆、工具调用与 Skill。记忆评测 2 分率 26.7% 提到 90%。</p>
+        <div class="tags"><span>首版上线</span><span>2025 — 2026</span></div>
+      </a>
+      <a class="project" href="cases/rag/index.html">
+        <div class="project-top"><span class="label">RAG</span><em>02</em></div>
+        <h3>智能座舱知识库</h3>
+        <p>9 款车型、2 万+ 条知识的用车问答知识库。问答准确率从 32% 提到 90%。</p>
+        <div class="tags"><span>已交付</span><span>2024 — 2025</span></div>
+      </a>
+      <a class="project" href="cases/sales/index.html">
+        <div class="project-top"><span class="label">LLM + RAG</span><em>03</em></div>
+        <h3>智能营销助手</h3>
+        <p>给一线销售的随问随答助手。复杂咨询采纳率提升 50%，新人培训 21 天缩到 7 天。</p>
+        <div class="tags"><span>已上线</span><span>2023</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="block" id="work">
+    <div class="heading"><h2>交互作品</h2><em>Playground</em></div>
+    <a class="xiezuo" href="projects/xiezuo/index.html">
+      <div class="xiezuo-copy">
+        <span class="label">AI 写作 &nbsp; / &nbsp; 自用</span>
+        <h3>写作工作台</h3>
+        <p>观点我来写，其余的活它陪我干。</p>
+        <span class="plain">看看它怎么陪我写 <svg><use href="#diagonal"/></svg></span>
+      </div>
+      <div class="desk" aria-hidden="true">
+        <div class="steps">
+          <span>写作工作台 · 一篇文章</span>
+          <i class="ok">查资料</i><i class="ok">搭大纲</i><i class="ok">写作</i><i class="ok">体检</i><i class="ok">配图</i><i class="now">推草稿箱</i>
+        </div>
+        <div class="draft">
+          <img src="projects/xiezuo/img/fig-00-cover-wechat.jpg" alt="">
+          <b>企业级 RAG 全链路决策指南</b>
+          <span class="say">图片后面不要再写图源了</span>
+          <span class="rule">已记成规则，下一篇照着写</span>
+        </div>
+      </div>
+    </a>
+    <a class="zhijian" href="projects/zhijian/index.html">
+      <div class="zhijian-copy">
+        <span class="label">Markdown &nbsp; / &nbsp; 微信公众号</span>
+        <h3>纸间</h3>
+        <p>边写边看排版，一键复制到公众号。</p>
+        <span class="plain">打开编辑器 <svg><use href="#diagonal"/></svg></span>
+      </div>
+      <div class="sheets" aria-hidden="true">
+        <div class="manuscript"># 写到一半，先问一个好问题<br><br>&gt; 你想说服谁？<br><br>## 01 / 从一顿晚饭写起<br><br>我把提纲收起来，换了个问题。<br><br>**第一次觉得屋里只剩自己，<br>是什么时候？**</div>
+        <div class="print">
+          <span>纸间 &nbsp; / &nbsp; WRITING NOTES</span>
+          <b>写到一半，<br>先问一个好问题</b>
+          <i>「你想说服谁？」</i>
+          <span>01 &nbsp; / &nbsp; 从一顿晚饭写起</span>
+          <div></div>
+        </div>
+      </div>
+    </a>
+    <a class="baida" href="projects/baida/index.html">
+      <div class="baida-copy">
+        <span class="label">AI 视频工作流 &nbsp; / &nbsp; 开源</span>
+        <h3>百搭剪辑</h3>
+        <p>把录像扔进去，剩下的交给它。</p>
+        <span class="plain">看看怎么用 <svg><use href="#diagonal"/></svg></span>
+      </div>
+      <div class="reel" aria-hidden="true">
+        <div class="track"><span>原始录像 · 01:42:18</span><i></i><i class="pick"></i><i></i><i></i><i class="pick"></i><i></i><i class="pick"></i><i></i></div>
+        <div class="phone">
+          <div class="screen"><b>三个月，<br>只做对一件事</b></div>
+          <span class="chip">定时发布 · 明晚 20:00</span>
+          <span class="dots"><i>抖音</i><i>B站</i><i>视频号</i><i>小红书</i><i>快手</i></span>
+        </div>
+      </div>
+    </a>
+  </section>
+  <section class="block" id="notes">
+    <div class="heading"><h2>思考随笔</h2><em>Notes</em></div>
+    <details><summary><small>01 &nbsp;/&nbsp; AI 产品</small><strong>创作工具，能不能晚一点给答案？</strong></summary>
+      <div class="essay"><p>输入「我想写一写独居」，屏幕很快就能铺满一份提纲。自由、孤独、自我成长。每个词都合理，但没有一个词能让我接着写下去。</p><p>换成一个小问题试试。「第一次觉得屋里只剩自己，是什么时候？」</p><p>也许是搬家的第一晚，也许是第二天煮面，发现锅里下了两人份。那个瞬间才是一篇文章的开头。我希望创作工具能把这几秒的空白留给写字的人。</p></div>
+    </details>
+    <details><summary><small>02 &nbsp;/&nbsp; 交互设计</small><strong>一个可以后悔的按钮</strong></summary>
+      <div class="essay"><p>调色时，我经常会在两个蓝色之间犹豫。点一下，新的很好看，可刚才那个蓝，好像更适合夜景。</p><p>如果前一个颜色就摆在旁边，我会敢把滑块拖得更远。撤销按钮也有类似的作用。它平时占不了多大地方，却能让人愿意多试一次。</p><p>设计一项新功能时，可以先想想，用户试过之后，怎么回到原来的位置？</p></div>
+    </details>
+    <details><summary><small>03 &nbsp;/&nbsp; 观察</small><strong>给城市留一点暗部</strong></summary>
+      <div class="essay"><p>拍夜景最容易做的一件事，就是把每个角落都提亮。墙面的纹理出来了，路牌也看清了，那盏吸引我停下来的灯却变得普通。</p><p>后来再看夜景，我喜欢先找画面里最暗的地方。它决定了那盏灯能亮到什么程度。</p></div>
+    </details>
+  </section>
+  <section class="block" id="about">
+    <div class="heading"><h2>关于我</h2><em>About</em></div>
+    <p>我是耀霖。</p>
+    <p>想把平时一闪而过的念头、对产品的思考，以及对生活的一些看法，慢慢留在这里。有时是一篇认真写下的文章，有时只是几句随想。不一定每次都有结论，也不保证以后不会改变主意，但都是当时真实的自己。</p>
+  </section>
+  <section id="contact">
+    <div class="sky" aria-hidden="true"></div>
+    <p class="label">Get in touch</p>
+    <h2>聊聊你的想法。</h2>
+    <p class="reach">微信：GYLbcz</p>
+    <a class="solid" href="mailto:qianjuege123@gmail.com">qianjuege123@gmail.com <svg><use href="#diagonal"/></svg></a>
+  </section>
+  <footer><span>© 2026 耀霖 Leo</span><a class="plain" href="#top">回到顶部 <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
+</main>
+<script src="space.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
