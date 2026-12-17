@@ -124,16 +124,8 @@ small{color:var(--muted);font-size:clamp(14px,1vw,19px)}
 .note svg{width:22px;height:22px;stroke-width:1.3;transition:transform .3s}
 .note:hover{color:var(--blue)}
 .note:hover svg{transform:translate(3px,-3px)}
-details{border-top:1px solid var(--line)}
-summary{list-style:none;display:flex;align-items:center;padding:34px 0;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary small{width:24%}
-summary:after{content:"+";margin-left:auto;font-size:30px;font-weight:200;line-height:1}
-details[open] summary:after{transform:rotate(45deg)}
-summary:hover{color:var(--blue)}
-.essay,#about>p{line-height:2;color:#bec3cd;font-size:clamp(16px,1.25vw,21px);max-width:40em;margin-left:24%}
-.essay{padding-bottom:30px}
-.essay p+p,#about p+p{margin-top:1em}
+#about>p{line-height:2;color:#bec3cd;font-size:clamp(16px,1.25vw,21px);max-width:40em;margin-left:24%}
+#about p+p{margin-top:1em}
 #about>p:first-of-type{color:white;font-size:clamp(23px,2.4vw,42px);margin-left:0}
 #about>p{margin-left:0}
 #contact{isolation:isolate;display:grid;justify-items:center;align-content:center;position:relative;overflow:hidden;min-height:540px;text-align:center}
@@ -154,15 +146,11 @@ footer{padding:30px var(--gutter);display:flex;align-items:center;justify-conten
  .heading{gap:14px}
  .heading h2{font-size:30px}
  .heading em{font-size:25px}
- summary{display:grid;gap:10px;grid-template-columns:1fr auto;padding:24px 0}
- summary small{width:100%;grid-column:span 2;font-size:12px}
- summary strong{font-size:18px}
  .note{display:grid;grid-template-columns:1fr auto;gap:10px 18px;padding:24px 0}
  .note small{width:100%;margin:0;font-size:12px}
  .note time{grid-row:1;grid-column:2;font-size:12px}
  .note strong{grid-column:1;font-size:18px}
  .note svg{grid-column:2;justify-self:end;width:20px;height:20px}
- .essay{margin-left:0}
  #contact{min-height:390px}
  .wechat{height:46px;padding:0 24px;font-size:14px}
  .qr img{width:136px}
@@ -446,15 +434,6 @@ footer{padding:30px var(--gutter);display:flex;align-items:center;justify-conten
     <a class="note" href="#note-agent"><small>02 &nbsp;/&nbsp; AI Agent</small><strong>2026 Personal Agent 全景拆解：开源三杰、海外三巨头、国内双雄，到底谁在真办事？</strong><time datetime="2026-12-09">2026.12.09</time><svg><use href="#diagonal"/></svg></a>
     <a class="note" href="#note-prompt"><small>03 &nbsp;/&nbsp; 提示词</small><strong>提示词越长越专业？GPT-5.5 说不是</strong><time datetime="2026-04-30">2026.04.30</time><svg><use href="#diagonal"/></svg></a>
     <a class="note" href="#note-codex"><small>04 &nbsp;/&nbsp; AI 编程</small><strong>Codex 比 Claude Code 强在哪？不是模型，而是它让我敢把活交出去</strong><time datetime="2026-04-29">2026.04.29</time><svg><use href="#diagonal"/></svg></a>
-    <details><summary><small>05 &nbsp;/&nbsp; AI 产品</small><strong>创作工具，能不能晚一点给答案？</strong></summary>
-      <div class="essay"><p>输入「我想写一写独居」，屏幕很快就能铺满一份提纲。自由、孤独、自我成长。每个词都合理，但没有一个词能让我接着写下去。</p><p>换成一个小问题试试。「第一次觉得屋里只剩自己，是什么时候？」</p><p>也许是搬家的第一晚，也许是第二天煮面，发现锅里下了两人份。那个瞬间才是一篇文章的开头。我希望创作工具能把这几秒的空白留给写字的人。</p></div>
-    </details>
-    <details><summary><small>06 &nbsp;/&nbsp; 交互设计</small><strong>一个可以后悔的按钮</strong></summary>
-      <div class="essay"><p>调色时，我经常会在两个蓝色之间犹豫。点一下，新的很好看，可刚才那个蓝，好像更适合夜景。</p><p>如果前一个颜色就摆在旁边，我会敢把滑块拖得更远。撤销按钮也有类似的作用。它平时占不了多大地方，却能让人愿意多试一次。</p><p>设计一项新功能时，可以先想想，用户试过之后，怎么回到原来的位置？</p></div>
-    </details>
-    <details><summary><small>07 &nbsp;/&nbsp; 观察</small><strong>给城市留一点暗部</strong></summary>
-      <div class="essay"><p>拍夜景最容易做的一件事，就是把每个角落都提亮。墙面的纹理出来了，路牌也看清了，那盏吸引我停下来的灯却变得普通。</p><p>后来再看夜景，我喜欢先找画面里最暗的地方。它决定了那盏灯能亮到什么程度。</p></div>
-    </details>
   </section>
   <section class="block" id="about">
     <div class="heading"><h2>关于我</h2><em>About</em></div>
